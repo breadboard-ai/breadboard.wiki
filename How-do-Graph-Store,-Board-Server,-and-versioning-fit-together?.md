@@ -42,7 +42,7 @@ const snapshot = store.inspectSnapshot(id, graphId);
 
 ...
 
-// Returns the first snapshot that happened right after `timestamp`
+// Returns the first snapshot that happened at or right after `timestamp`
 const snapshot = store.inspectSnapshot(id, graphId, timestamp);
 
 ```
