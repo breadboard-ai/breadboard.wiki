@@ -69,30 +69,30 @@ tl;dr: Kits as we know it are dead. Long live BGL files.
     * sort by name (need it to be stable)
   * Board list
     * list all boards that have “published” tags or are mine  
-    * `add “last recently used” group`  
-    * `group remaining by Board Server`  
-  * `Tool picker is also a view on the same data`  
-    * `list all boards that have “tool” and “published” tag or are mine`  
-    * `group by Board Server`  
-  * `We can now imagine custom views.`  
-    * `model picker`  
-      * `list all boards that have “model” tag`  
-      * `sort by last recently used, etc.`  
-    * `agent team picker`  
-      * `list all boards that have “agent” tag`  
-      * `etc.`
+    * add “last recently used” group
+    * group remaining by Board Server
+  * Tool picker is also a view on the same data
+    * list all boards that have “tool” and “published” tag or are mine
+    * group by Board Server
+  * We can now imagine custom views.
+    * model picker
+      * list all boards that have “model” tag
+      * sort by last recently used, etc.
+    * agent team picker
+      * list all boards that have “agent” tag
+      * etc.
 
-* `Dragging, dropping, picking boards`  
-  * `Dragging a board from the unified board picker or workspace view creates a new component`  
-  * `Dragging it onto a behaviors: [“board”] input port creates a reference (aka Floaty Boi 🛟)`  
-  * `The board picker in node configuration (triggered by behaviors: [“board”] on the input port) becomes a drop target, accepting items from unified board picker`  
-    * `Need a way to type in/paste arbitrary Board URLs as well`
+* Dragging, dropping, picking boards
+  * Dragging a board from the unified board picker or workspace view creates a new component
+  * Dragging it onto a behaviors: [“board”] input port creates a reference (aka Floaty Boi 🛟)
+  * The board picker in node configuration (triggered by behaviors: [“board”] on the input port) becomes a drop target, accepting items from unified board picker
+    * Need a way to type in/paste arbitrary Board URLs as well
 
-* `Less formed`  
-  * `The unified board picker is reactive maybe? Changes the view based on the context`  
-    * `when opening the node configuration with a board input port, changes to “[X] picker”, where [X] is a list of tags provided by the input port?`  
-      * `“tool picker” -> behaviors: [“board”], format: “tool”`  
-      * `“model picker” -> behaviors: [“board”], format: “model”`  
-      * `“team picker” -> behaviors: [“board”], format: “team”`  
-      * `…`  
-    * 
+* Less formed
+  * The unified board picker is reactive maybe? Changes the view based on the context
+    * when opening the node configuration with a board input port, changes to “[X] picker”, where [X] is a list of tags provided by the input port?
+      * “tool picker” -> behaviors: [“board”], format: “tool”
+      * “model picker” -> behaviors: [“board”], format: “model”
+      * “team picker” -> behaviors: [“board”], format: “team”  
+      * ...  
+   
