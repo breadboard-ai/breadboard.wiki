@@ -29,6 +29,8 @@ export type MutableGraphStore = TypedEventTargetType<GraphsStoreEventMap> & {
     timestamp?: number, // the timestamp
   ): InspectableGraph | undefined;
 };
+```
+
 
 This returns the latest version of the immutable graph that exists prior to `timestamp`. If timestamp not supplied, returns the latest snapshot.
 
