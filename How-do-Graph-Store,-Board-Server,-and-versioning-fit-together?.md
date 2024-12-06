@@ -17,7 +17,7 @@ Each graph in graph store has a unique ID, which is a UUID that is generated at 
 
 So, the graph store item is a `MutableGraph` with a list of timestamp-keyed snapshots that are its previous versions. The list is sorted by timestamp, most recent first.
 
-To access a timestamped version, we'll need an API that gets a snapshot
+To access a timestamped version, we'll need an API that gets a snapshot:
 
 ```ts
 export type MutableGraphStore = TypedEventTargetType<GraphsStoreEventMap> & {
@@ -29,10 +29,23 @@ export type MutableGraphStore = TypedEventTargetType<GraphsStoreEventMap> & {
     timestamp?: number, // the timestamp
   ): InspectableGraph | undefined;
 };
+
+...
+
+// Returns the first available snapshot
+const snapshot = store.inspectSnapshot(id, graphId, 0);
+
+...
+
+// Returns the last available snapshot
+const snapshot = store.inspectSnapshot(id, graphId);
+
+...
+
+// Returns the first snapshot that happened right after `timestamp`
+const snapshot = store.inspectSnapshot(id, graphId, timestamp);
+
 ```
-
-
-This returns the latest version of the immutable graph that exists prior to `timestamp`. If timestamp not supplied, returns the latest snapshot.
 
 ### Brainstorming
 
