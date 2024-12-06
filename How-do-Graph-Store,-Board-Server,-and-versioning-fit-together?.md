@@ -42,10 +42,26 @@ const snapshot = store.inspectSnapshot(id, graphId);
 
 ...
 
-// Returns the first snapshot that happened at or right after `timestamp`
+// Returns the first snapshot that was captured
+// at `timestamp` or the first snapshot captured after `timestamp`.
 const snapshot = store.inspectSnapshot(id, graphId, timestamp);
 
 ```
+
+So, the snapshot API doesn't really create snapshots. It just retrieves them.
+
+However, in the beginning, we can get away with only supporting the "last available snapshot", because that is all we need for correctly observing runs.
+
+Eventually, we may have a whole set of APIs to explore snapshots, but we don't need it yet.
+
+## Board Server
+
+Board Servers serve boards, and in that regard, they are spiritually similar to Graph Store. Except they are remote. So maybe one way to position the `GraphProvider` interface is as an API to a remote Graph Store.
+
+One thing's for sure: we need to make Graph Store be aware of the `GraphProvider` interface, supplying them as constructor args, similar to `Loader`. Maybe Graph Store is the loader now.
+
+
+
 
 ### Brainstorming
 
