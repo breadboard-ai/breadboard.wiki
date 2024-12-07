@@ -60,7 +60,7 @@ Board Servers serve boards, and in that regard, they are spiritually similar to 
 
 One thing's for sure: we need to make Graph Store be aware of the `GraphProvider` interface, supplying them as constructor args, similar to `Loader`. Maybe Graph Store is the loader now.
 
-
+* The board list from a board server can be interpreted as a list of first snapshots of boards, and they can be loaded whenever. However, in this case, we don't actually want the `initial` to kick of the load, because this will cause all the boards to be loaded. So, it sounds like "refresh on `initial`" might need to be configurable?
 
 
 ### Brainstorming
