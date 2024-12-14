@@ -82,6 +82,12 @@ URLs:
 - specific: `https://board.server/boards/@user/board.bgl.json@1.0.3`
 - published: `https://board.server/boards/@user/board.bgl.json`
 
+UX:
+- see a list of versions
+- create a new version
+- get URL of specific version
+- mark version as currently published 
+
 
 ### Brainstorming
 
