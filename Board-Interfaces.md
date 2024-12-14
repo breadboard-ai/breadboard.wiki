@@ -4,6 +4,6 @@ The motivating use case:
 
 - A component exposed a `behaviors: ["board"]` port, intended for plugging in a "model board".
 - The "model board" must conform to a particular type of interface, which includes **both** input/output schema and potentially an exchange protocol
-  - An example of exchange protocol: a board accepts two kinds of requests. One to get information about models and generate content. This can't be easily/succinctly expressed by JSON schema
+  - An example of exchange protocol: a board accepts two kinds of requests. One to get information about available models and their capabilities and another to generate content. This can't be easily/succinctly expressed by JSON schema
 - At design time, when dragging a board reference into workspace, we want to make sure that only ports that accept "model boards" light up.
 - How do we know whether or not any given board is a "model board"?
