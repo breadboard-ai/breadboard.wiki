@@ -9,6 +9,12 @@ The graph store is the abstraction that enables lazy updates to `currenPorts` in
 * The `InspectableGraph` instances backed by `MutableGraph` are great for editing use cases.
 * The `InspectableGraph` instances backed by immutable graph are great for capturing runs.
 
+## Two kinds of versioning
+
+- Graph Store versioning - in-memory, immediate, used for undo/redo (ideally) and for getting updates from the graph store
+
+- Board Server versioning - persistent, used to version published boards
+
 ## Graph Store Versioning
 
 Graph store needs to somehow store versions of graphs. For now, let's use plain `Date` timestamps to capture versions. We may go with something more sophisticated later.
@@ -66,10 +72,15 @@ One thing's for sure: we need to make Graph Store be aware of the `GraphProvider
 ## Board Server Versioning
 
 The board server API needs to have the ability to return:
-* latest version
-* current published
-* specific version 
+* latest version -- equivalent to tip-of-trunk: it is always updated, reflects every save.
+* specific version -- a snapshot at a particular time, tagged with a version number
+* current published -- a pointer to a specific version
 
+URLs:
+
+latest: `https://board.server/boards/@user/board.bgl.json@latest`
+specific: `https://board.server/boards/@user/board.bgl.json@1.0.3`
+published: `https://board.server/boards/@user/board.bgl.json`
 
 
 ### Brainstorming
