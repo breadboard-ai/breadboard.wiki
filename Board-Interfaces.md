@@ -1,6 +1,6 @@
 This is a proposal to implement interface-like functionality in Breadboard.
 
-The motivating used case:
+The motivating use case:
 
 - A component exposed a `behaviors: ["board"]` port, intended for plugging in a "model board".
 - The "model board" must conform to a particular type of interface, which includes **both** input/output schema and potentially an exchange protocol
