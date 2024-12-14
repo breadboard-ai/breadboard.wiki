@@ -78,9 +78,9 @@ The board server API needs to have the ability to return:
 
 URLs:
 
-latest: `https://board.server/boards/@user/board.bgl.json@latest`
-specific: `https://board.server/boards/@user/board.bgl.json@1.0.3`
-published: `https://board.server/boards/@user/board.bgl.json`
+- latest: `https://board.server/boards/@user/board.bgl.json@latest`
+- specific: `https://board.server/boards/@user/board.bgl.json@1.0.3`
+- published: `https://board.server/boards/@user/board.bgl.json`
 
 
 ### Brainstorming
