@@ -12,15 +12,10 @@ General flow:
 Testing:
 * Each BGL file has an accompanying `_test.bgl.json` BGL file, which in turn invokes the BGL file to test it
 * Using `chai` assertions
-* Plus a simple test framework that supports `describe` and `it` async.
+* Plus a simple test framework that supports `describe` and async `it`.
 
 Importing BGL from package:
 * The package is published on npm
 * Each BGL file is an export of the package
 * Can use esm.sh to import the graph directly
-* Can using npm versioning
-
-
-Versioning:
-* The "A2 Gemini Latest" is the latest working version
-* The "A2 Gemini" is the current release
+* Can use npm versioning
