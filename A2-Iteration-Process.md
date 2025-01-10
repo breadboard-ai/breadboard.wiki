@@ -11,7 +11,8 @@ General flow:
 
 Testing:
 * Each BGL file has an accompanying `_test.bgl.json` BGL file, which in turn invokes the BGL file to test it
-* 
+* Using `chai` assertions
+* Plus a simple test framework that supports `describe` and `it` async.
 
 Importing BGL from package:
 * The package is published on npm
