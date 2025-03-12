@@ -1,5 +1,9 @@
 New type of a template part: `param`. The `path` value is the name of the parameter. The `title` is a friendly title.
 
+```
+{{"type":"param","path":"city","title":"City"}}
+```
+
 When entering using "@" menu, just type the name until it's unique (or pick existing param from the list) and then hit enter. A chiclet with a question mark (or something like that) will be inserted -- a new parameter.
 
 Insert an extra step just before calling `runGraph` when starting a new run/invoke. During this step:
