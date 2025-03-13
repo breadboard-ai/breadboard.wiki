@@ -6,7 +6,7 @@ New type of a template part: `param`. The `path` value is the name of the parame
 
 ## How users create parameters
 
-Using "@" menu, a user can pick existing parameters from the list or create a new parameter by typing the name into the "@" Search box until it's unique, then hit Enter.
+Using "@" menu, a user can pick an existing parameter from the list or create a new parameter by typing the name into the "@" Search box until it's unique, then hit Enter.
 
 A chiclet with a question mark (or something like that) will be inserted.
 
