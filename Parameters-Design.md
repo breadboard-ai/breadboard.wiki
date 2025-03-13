@@ -12,7 +12,7 @@ A chiclet with a question mark (or maybe "input" icon?) will be inserted.
 
 ## How it works
 
-When a step encounters a parameter, it asks the user for it. If the parameter was already asked for during the graph run, the previously entered value will be used.
+When a step encounters a parameter, it asks the user to enter it. If the parameter was already asked for during the graph run, the previously entered value will be used.
 
 Effectively, the user no longer needs to create special "Ask User" or "Input" steps: just put a parameter into the step's prompt.
 
