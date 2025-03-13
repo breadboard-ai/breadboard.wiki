@@ -4,31 +4,40 @@ New type of a template part: `param`. The `path` value is the name of the parame
 {{"type":"param","path":"city","title":"City"}}
 ```
 
-When entering using "@" menu, just type the name until it's unique (or pick existing param from the list) and then hit enter. A chiclet with a question mark (or something like that) will be inserted -- a new parameter.
+## How users create parameters
 
-Insert an extra step just before calling `runGraph` when starting a new run/invoke. During this step:
+Using "@" menu, a user can pick existing parameters from the list or create a new parameter by typing the name into the "@" Search box until it's unique, then hit Enter.
 
-- Scan the `GraphDescriptor`, find all `param` templates
-- Compare the current values in `inputs` with names of each param
-- For those that are missing, ask the user (or fail/presume empty, if not interactive)
-- Populate `/env/parameters` and `inputs` with the provided values
+A chiclet with a question mark (or something like that) will be inserted.
 
-When parsing templates in A2:
-- For each `param`, read the corresponding id in `/env/parameters`
+## How it works
 
-Optional supplemental type information in `GraphDescriptor.metadata.parameters`. This is not a declaration of params,
-but rather a way to provide supplemental type information. By default, each param has a title and the default type is `LLMContent[0].parts[0].text`. The `GraphDescriptor.metadata.parameters` provides a way to change those defaults.
-It does not specify which parameters are used, so it can safely go out of sync.
+When a step encounters a parameter, it asks the user for it. If the parameter was already asked for during the graph run, the previously entered value will be used.
 
-The UI can read this metadata and create a better parameter entry experience. 
+Effectively, the user no longer needs to create special "Ask User" or "Input" steps: just put a parameter into the step's prompt.
 
-## Graph-Local design
+If the step contains multiple parameters, all of them will be asked for at the same time, which allows user to build a simple "entry form" if they choose to do so.
 
-The design above is global: all params are global to all subgraphs and nested-run graphs. To make it graph-local:
+## Parameter titles, types and other metadata
 
-Modify the describer machinery:
+Users can find all currently used parameters in the asset organizer. They can see where each parameter is currently used and also specify various metadata around the parameter:
 
-- Unless custom describer exists, scan `GraphDescriptor` for params (just like before `runGraphs`). Compute a Schema based on them. If no params, fall back to current static analysis describer logic.
+- title
+- description
+- type -- the user is able to restrict expected type of the parameter in the same way as "Ask User" does
+- sample value -- the user can provide a sample value (like a "Birmingham" for the "City" parameter or an image for the parameter that is "Image" typed). 
+
+Default type of a param is text (technically, `LLMContent[0].parts[0].text`). 
+
+The sample value will be placed as a placeholder for when the step asks for the parameter value during the run.
+
+This information is stored in `GraphDescriptor.metadata.parameters`.
+
+## Parameters and subgraphs (custom steps)
+
+When used in a subgraph (aka "custom tool"), the parameters are scoped to the subgraph.
+
+They also become part of the subgraph type declaration, so that when the subgraph is used in a function call, the parameters will be declared as part of the function call declaration. This enables more interesting interactions when using "Plan and Execute" step.
 
 
 
