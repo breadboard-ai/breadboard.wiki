@@ -34,3 +34,20 @@ Sometimes, the user might want to flatten the list back into `LLMContent[]`, so 
 
 <img width="576" alt="image" src="https://github.com/user-attachments/assets/84477ad6-b8dc-4a9e-bf23-53541df333ff" />
 
+When checked, the list is flattened and we're back to a single-item mode. The next will receive a single `LLMContent[]`, and will run in single-item mode, rather than iterating over a list.
+
+## Nested Lists
+
+We can also create nested lists. For instance, imagine this flow:
+
+<img width="1447" alt="image" src="https://github.com/user-attachments/assets/6d71ce07-5fb8-4842-930d-fe0adb7b7be1" />
+
+When we check the "Make List" checkbox on a step that already takes in a list, we create a list of lists. In the example above, it's the "Generate Chapter Outline", which creates a list of scenes for each chapter.
+
+Each "Combine List" flattens only one level (the innermost) of the list, so it gives us an opportunity to first combine the scenes into a chapter, and then stick an illustration on top of them.
+
+## More powerful user interaction
+
+With lists, there are also opportunities for a more powerful user interaction. For instance, we could have a "Ask user to pick" step, where it takes a list and shows it as options, with configuration checkboxes to pick one or pick many. When only one item is picked, the "Ask user to pick" turns the list back into a single item.
+
+This will be very useful in situations where flow builders want the user to choose among several choices of generated content. 
