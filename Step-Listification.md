@@ -8,7 +8,7 @@ It is very easy to create a flow for just one post though:
 
 <img width="942" alt="image" src="https://github.com/user-attachments/assets/a7d6d10a-a5b8-438c-8ed9-1f45f5821e1f" />
 
-## Just Make List
+## Just Make a List
 
 Now, imagine if the "Generate Post" step had an extra "Make List" checkbox when we edit it:
 
