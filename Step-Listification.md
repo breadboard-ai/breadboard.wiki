@@ -30,3 +30,7 @@ When the next step receives a list like that, it recognizes that it's a list and
 
 When the lists are combined with chiclets, the step uses a list coalescing strategy (TBD) to produce a list as well.
 
+Sometimes, the user might want to flatten the list back into `LLMContent[]`, so the "Combine Outputs" step has a checkbox like this:
+
+<img width="576" alt="image" src="https://github.com/user-attachments/assets/84477ad6-b8dc-4a9e-bf23-53541df333ff" />
+
