@@ -36,6 +36,14 @@ Sometimes, the user might want to flatten the list back into `LLMContent[]`, so 
 
 When checked, the list is flattened and we're back to a single-item mode. The next will receive a single `LLMContent[]`, and will run in single-item mode, rather than iterating over a list.
 
+Here's another example, using "Plan and Execute":
+
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/e7a64925-823a-4734-8863-5b22ec97bfbc" />
+
+The original objective is:
+
+> given an address and a set of interests, research local summer camps. find the 5 best camps that match the user interests. for each, do research to find out the exact hours, cost, distance from address, and available weeks. present findings in a web report.
+
 ## Nested Lists
 
 We can also create nested lists. For instance, imagine this flow:
