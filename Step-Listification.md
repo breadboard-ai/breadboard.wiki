@@ -1,0 +1,32 @@
+With the introduction of custom tools, and parameters, we now have a pretty powerful set of primitives that mimic functional programming. However, there is a set of use cases that these primitives satisfy, but do so awkwardly. Like:
+
+> Make three ideas for instagram posts based on a topic, then generate post content and a picture for each.
+ 
+This is possible to build with "Plan and Execute" and custom tools, but it feels like an overkill for such a simple task.
+
+It is very easy to create a flow for just one post though:
+
+<img width="942" alt="image" src="https://github.com/user-attachments/assets/a7d6d10a-a5b8-438c-8ed9-1f45f5821e1f" />
+
+## Just Make List
+
+Now, imagine if the "Generate Post" step had an extra "Make List" checkbox when we edit it:
+
+<img width="788" alt="image" src="https://github.com/user-attachments/assets/0f5e03f6-41cc-4186-9373-fe307ccc579f" />
+
+So we check this checkbox and change the "Generate Post" prompt to:
+
+> Generate three instagram posts based on a topic:
+>
+> (Topic)
+
+Now, when we run this flow, we will suddenly get three posts with three images at the end.
+
+What happens here?
+
+When we check the "Make List" checkbox, it changes the output mode of the step. Instead of producing the typical `LLMContent[]`, it produces a list of them.
+
+When the next step receives a list like that, it recognizes that it's a list and instead of running just once, the step runs over each item in the list. And then, it produces the list again, creating a chain that is very similar to jQuery's selector [chain](https://www.geeksforgeeks.org/jquery-chaining/). Gumloop's [loop mode](https://docs.gumloop.com/core-concepts/loop_mode) is spiritually similar as well.
+
+When the lists are combined with chiclets, the step uses a list coalescing strategy (TBD) to produce a list as well.
+
