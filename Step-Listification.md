@@ -10,7 +10,7 @@ It is very easy to create a flow for just one post though:
 
 ## Just Make a List
 
-Now, imagine if the "Generate Post" step had an extra "Make List" checkbox when we edit it:
+Now, imagine if the "Generate Post Text" step had an extra "Make List" checkbox when we edit it:
 
 <img width="788" alt="image" src="https://github.com/user-attachments/assets/0f5e03f6-41cc-4186-9373-fe307ccc579f" />
 
