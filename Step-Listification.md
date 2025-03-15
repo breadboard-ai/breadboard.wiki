@@ -14,7 +14,7 @@ Now, imagine if the "Generate Post Text" step had an extra "Make List" checkbox 
 
 <img width="788" alt="image" src="https://github.com/user-attachments/assets/0f5e03f6-41cc-4186-9373-fe307ccc579f" />
 
-So we check this checkbox and change the "Generate Post" prompt to:
+So we check this checkbox and change the "Generate Post Text" prompt to:
 
 > Generate three instagram posts based on a topic:
 >
