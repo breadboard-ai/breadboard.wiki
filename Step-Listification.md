@@ -10,6 +10,8 @@ It is very easy to create a flow for just one post though:
 
 ## Just Make a List
 
+🆕  Now implemented.
+
 Now, imagine if the "Generate Post Text" step had an extra "Make List" checkbox when we edit it:
 
 <img width="788" alt="image" src="https://github.com/user-attachments/assets/0f5e03f6-41cc-4186-9373-fe307ccc579f" />
@@ -59,3 +61,21 @@ Each "Combine List" flattens only one level (the innermost) of the list, so it g
 With lists, there are also opportunities for a more powerful user interaction. For instance, we could have a "Ask user to pick" step, where it takes a list and shows it as options, with configuration checkboxes to pick one or pick many. When only one item is picked, the "Ask user to pick" turns the list back into a single item.
 
 This will be very useful in situations where flow builders want the user to choose among several choices of generated content. 
+
+## Teaching steps about lists
+
+To make a step list-aware, wrap the step's logic using `ListExpander`. The general pattern is:
+
+
+```ts
+
+import { ListExpander } from "./a2/lists";
+
+const results = await ListExpander(instruction, context).map(async (localInstruction, localContext) => {
+  // use localInstruction and localContext as if they were instruction and context.
+});
+if (!ok(results)) return results;
+// The `results` is LLMContent[] that is ready to be returned as output.
+return { context: results }
+```
+
