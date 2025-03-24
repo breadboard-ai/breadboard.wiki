@@ -10,7 +10,20 @@ Practically, a Connector is a BGL file with multiple [exports](https://github.co
 
 - it must have a `connector` tag in its [metadata](https://github.com/breadboard-ai/breadboard/blob/27f10bad27434f67e5172e8952596972aa4ceba9/packages/types/src/graph-descriptor.ts#L607)
 - it must have at least one export
-- one of its exports must have a `connector-initialize` tag in its metadata. This export is the initializer for the connector.
+- one of its exports must have a `connector-initialize` tag in its metadata.
+
+When a BGL file has the "published" tag in its metadata, this tells Breadboard that this file is a published connector and it is ready to be used. 
+
+## Creating a connector instance
+
+Similar to type/instance distinction in programming, each connector represents a type of connection. To make an instance of a connector, the user goes to the asset organizer and selects "Add Connector", then picks from the list of published connectors.
+
+At this point, Breadboard calls the describer for the connector's initializer and uses it create the UI to configure the connector. For instance, the describer might request the user or project name for the Github connector.
+
+Once the user submits the configuration, Breadboard invokes the connector's initializer. Here's the initializer can do some additional work that might be necessary to establish an instance. For example, a Gemini APi Semantic Retriever might create a new corpus. 
+
+Then, Breadboard stores the value that was returned by the initializer as an asset in `/assets/connectors/[connector name]/[connector id]`. This concludes the initialization process
+
 
 
 
