@@ -41,11 +41,13 @@ When added as tools, the connector exports will behave as the typical Breadboard
 
 ### Implementation details sketch
 
-When connector is added as asset, the chiclet is of type `asset`, and the `path` points to the `/assets/connectors/*` path. This allows the A2 framework to detect connector assets and process them differently.
+The process of turning a reference to an asset connector into an asset is called **materialization**. Where is the asset connector materialized?
+
+**Option 1**: When connector is added as asset, the chiclet is of type `asset`, and the `path` points to the `/assets/connectors/*` path. This allows the A2 framework to detect connector assets and process them differently.
 
 The A2 framework reads the file at the path, which should contain the URL to the tool's **asset** export. It then invokes the export, reads the result, and makes the substitution.
 
-Alternatively, we could process these in Breadboard using a similar technique to how parameters are handled. Before each step is invoked, we find all asset connectors, and invoke/describe from there.
+**Option 2**: Alternatively, we could process these in Breadboard using a similar technique to how parameters are handled. Before each step is invoked, we find all asset connectors, and invoke/describe from there.
 
 One opportunity is to have "contextual assets": because the asset is actually a tool, we could potentially invoke it with the full value of the instruction and context, and let the tool adjust what it returns based on this. For instance, we could make an additional LLM call inside of the tool to create a search query for Google Drive connector, so that it returns back not the entire folder contents, but only entries that match the query.
 
