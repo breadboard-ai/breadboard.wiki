@@ -29,10 +29,12 @@ Once the initialization is complete, the connector instance shows up in the asse
 
 ## Using a connector as an asset
 
-When the user opens the "@" menu, they will see connector instances in these forms:
+When the user opens the "@" menu in most steps, they will see connector instances in these forms:
 
 - if the connector has the **asset** export, the connector will show up as an asset and can be added as an asset
 - all other exports will show up as a single _tool bundle_. 
+
+When the user opens the "@" menu in the "Save Outputs" step, 
 
 ## Terms
 
