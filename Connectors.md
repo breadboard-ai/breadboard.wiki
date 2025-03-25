@@ -30,7 +30,7 @@ Once the user submits the configuration, Breadboard invokes the connector's init
 
 Then, Breadboard stores the value that was returned by the initializer as an asset in `/assets/connectors/[instance id]` in Breadboard File System. The asset contains two values:
 
-- `type`, which is the URL to the connector BGL
+- `url`, which is the URL to the connector BGL
 - `configuration`, which is JSON of the configuration.
 
 
