@@ -52,7 +52,7 @@ The A2 framework reads the file at the path, which should contain the URL to the
 - finds the asset export.
 - invokes the asset export, passing `instruction` and `context`, reads the result, and makes the substitution.
 
-Passing `instruction` and `context allows "contextual assets": we can let the asset export adjust what it returns based on them. For instance, it could make an additional LLM call inside of the tool to generate a search query for Google Drive connector, so that it returns back not the entire folder contents, but only entries that match the query.
+Passing `instruction` and `context` allows "contextual assets": we can let the asset export adjust what it returns based on them. For instance, it could make an additional LLM call inside of the tool to generate a search query for Google Drive connector, so that it returns back not the entire folder contents, but only entries that match the query.
 
 
 
