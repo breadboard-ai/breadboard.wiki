@@ -76,4 +76,5 @@ A **tool bundle** looks like a single item in "@" menu, but when inserted, it wi
 
 ### "Save Outputs" step
 
-A step that has a single configuration port that allows the "@" menu that is limited to only save exports and other node outputs. It's basically like "Combine Outputs". In fact, we could likely have "Combine Outputs" do the work of saving.
+A step that has a single configuration port that allows opening the "@" menu that is limited to only save exports and other node outputs. The key difference with "Combine Outputs" is that the UI only allows adding chiclets, and not other text.
+
