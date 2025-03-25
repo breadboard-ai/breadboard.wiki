@@ -10,8 +10,8 @@ Practically, a Connector is a BGL file with multiple [exports](https://github.co
 
 - it must have a `connector` tag in its [metadata](https://github.com/breadboard-ai/breadboard/blob/27f10bad27434f67e5172e8952596972aa4ceba9/packages/types/src/graph-descriptor.ts#L607)
 - it must have at least one export
-- one of its exports must have a `connector-initialize` tag.
-- it may have exactly one export with the `connector-asset` tag.
+- one of its exports must have a `connector-initialize` tag. This export will be called the **initializer**.
+- it may have exactly one export with the `connector-asset` tag. If more exports have the same tag, they will be ignored. This export will be called the **asset**.
 
 When a BGL file has the "published" tag in its metadata, this tells Breadboard that this file is a published connector and it is ready to be used. 
 
@@ -29,8 +29,9 @@ Once the initialization is complete, the connector instance shows up in the asse
 
 ## Using a connector as an asset
 
-When the user types the "@" character in the prompt editor, they will see all connector instances ... to be continued.
+When the user types the "@" character in the prompt editor, they will see connector instances in these forms:
 
+- if the connector has 
 
 
 
