@@ -24,7 +24,7 @@ At this point, Breadboard calls the describer for the connector's initializer an
 
 Once the user submits the configuration, Breadboard invokes the connector's initializer. Here's the initializer can do some additional work that might be necessary to establish an instance. For example, a Gemini APi Semantic Retriever might create a new corpus. 
 
-Then, Breadboard stores the value that was returned by the initializer as an asset in `/assets/connectors/[connector name]/[instance id]` in Breadboard File System. This concludes the process of initializing an instance of a connector.
+Then, Breadboard stores the value that was returned by the initializer as an asset in `/assets/connectors/[instance id]` in Breadboard File System. This concludes the process of initializing an instance of a connector.
 
 Once the initialization is complete, the connector instance shows up in the asset organizer. Just like with other assets, the user can rename or delete it.
 
@@ -41,15 +41,16 @@ When added as tools, the connector exports will behave as the typical Breadboard
 
 ### Implementation details sketch
 
-The process of turning a reference to an asset connector into an asset is called **materialization**. Where is the asset connector materialized?
+The process of turning a reference to an asset connector into an asset is called **materialization**. Materialization happens in the A2 framework.
 
-**Option 1**: When connector is added as asset, the chiclet is of type `asset`, and the `path` points to the `/assets/connectors/*` path. This allows the A2 framework to detect connector assets and process them differently.
+When connector is added as asset, the chiclet is of type `asset`, and the `path` points to the `/assets/connectors/*` path. This allows the A2 framework to detect connector assets and process them differently.
 
-The A2 framework reads the file at the path, which should contain the URL to the tool's **asset** export. It then invokes the export, reads the result, and makes the substitution.
+The A2 framework reads the file at the path, which should contain the URL to the connector. It then
+- invokes the describer for the connector
+- finds the asset export.
+- invokes the asset export, passing `instruction` and `context`, reads the result, and makes the substitution.
 
-**Option 2**: Alternatively, we could process these in Breadboard using a similar technique to how parameters are handled. Before each step is invoked, we find all asset connectors, and invoke/describe from there.
-
-One opportunity is to have "contextual assets": because the asset is actually a tool, we could potentially invoke it with the full value of the instruction and context, and let the tool adjust what it returns based on this. For instance, we could make an additional LLM call inside of the tool to create a search query for Google Drive connector, so that it returns back not the entire folder contents, but only entries that match the query.
+Passing `instruction` and `context allows "contextual assets": we can let the asset export adjust what it returns based on them. For instance, it could make an additional LLM call inside of the tool to generate a search query for Google Drive connector, so that it returns back not the entire folder contents, but only entries that match the query.
 
 
 
