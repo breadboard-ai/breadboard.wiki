@@ -64,11 +64,12 @@ Passing `instruction` and `context` allows "contextual assets": we can let the a
 
 In "Save Outputs" step, the usage pattern is similar, but instead of assets and tools, only the connectors that have **save** exports show up. By selecting one or more connectors, the user specifies where to save the incoming context.
 
-## Terms
+## Related Ideas
 
 ### Tool Bundle
 A **tool bundle** looks like a single item in "@" menu, but when inserted, it will automatically expand as multiple tools. For example, I may have "GMail tools" bundle in the "@" menu. When I select it, multiple tools will be added: "read 10 emails", "send email", etc. 
 
 
+### "Save Outputs" step
 
-
+A step that has a single configuration port that allows the "@" menu that is limited to only save exports and other node outputs. It's basically like "Combine Outputs". In fact, we could likely have "Combine Outputs" do the work of saving.
