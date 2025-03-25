@@ -39,6 +39,14 @@ When added as an asset, the connector will behave as if it is a regular asset: r
 
 When added as tools, the connector exports will behave as the typical Breadboard tools: export arguments will be used to create function call declarations and these functions will be invoked when the LLM decides to do so.
 
+### Implementation details
+
+When added as asset, the chiclet that is added is of type `asset`, and the `path` points to the `/assets/connectors/*` path. This allows the A2 framework to detect connector assets and process them differently.
+
+
+
+
+
 ## Using connector in "Save Outputs" step
 
 In "Save Outputs" step, the usage pattern is similar, but instead of assets and tools, only the connectors that have **save** exports show up. By selecting one or more connectors, the user specifies where to save the incoming context.
