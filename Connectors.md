@@ -20,15 +20,19 @@ When a BGL file has the "published" tag in its metadata, this tells Breadboard t
 
 ## Creating a connector instance
 
-Similar to type/instance distinction in programming, each connector represents a type of connection. To make an instance of a connector, the user goes to the asset organizer and selects "Add Connector", then picks from the list of published connectors.
+Similar to type/instance distinction in programming, each connector represents a type of connection. To make an instance of a connector, the user goes to the asset organizer and selects "Add Connector", then picks from the list of published connectors. The connector may optionally present UI to help with initialization. When the user submits the form, the initialization process begins (some UX affordance). Once initialized, the connector instance shows up in the asset organizer. Just like with other assets, the user can rename or delete it.
 
-At this point, Breadboard calls the describer for the connector's initializer and uses it create the UI to configure the connector. For instance, the describer might request the user or project name for the Github connector.
+### Implementation details
 
-Once the user submits the configuration, Breadboard invokes the connector's initializer. Here's the initializer can do some additional work that might be necessary to establish an instance. For example, a Gemini APi Semantic Retriever might create a new corpus. 
+At the start of initialization, Breadboard calls the describer for the connector's initializer export and uses it create the UI to configure the connector. For instance, the describer might request the user or project name for the Github connector.
 
-Then, Breadboard stores the value that was returned by the initializer as an asset in `/assets/connectors/[instance id]` in Breadboard File System. This concludes the process of initializing an instance of a connector.
+Once the user submits the configuration, Breadboard invokes the connector's initializer. Here, the initializer can do some additional work that might be necessary to establish an instance. For example, the Semantic Retriever connector might create a new corpus. 
 
-Once the initialization is complete, the connector instance shows up in the asset organizer. Just like with other assets, the user can rename or delete it.
+Then, Breadboard stores the value that was returned by the initializer as an asset in `/assets/connectors/[instance id]` in Breadboard File System. The asset contains two values:
+
+- `type`, which is the URL to the connector BGL
+- `configuration`, which is JSON of the configuration.
+
 
 ## Using a connector with the "@" menu.
 
