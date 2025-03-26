@@ -4,13 +4,13 @@ At a very high level, a connector is a bundle of tools. These tools are bundled 
 
 Some of these tools are assigned a special meaning.
 
-For example, unlike in MCP, there's one tool that is designated as the initializer, and its purpose is to do the necessary work of creating a new instance of a connector.
+For example, unlike in MCP, there's one tool that is designated as the configurator, and its purpose is to do the necessary work of creating a new instance of a connector.
 
 Practically, a Connector is a BGL file with multiple [exports](https://github.com/breadboard-ai/breadboard/blob/27f10bad27434f67e5172e8952596972aa4ceba9/packages/types/src/graph-descriptor.ts#L625) that meets these requirements:
 
 - it must have a `connector` tag in its [metadata](https://github.com/breadboard-ai/breadboard/blob/27f10bad27434f67e5172e8952596972aa4ceba9/packages/types/src/graph-descriptor.ts#L607)
 - it must have at least one export
-- one of its exports must have a `connector-initialize` tag. This export will be called the **initializer** export.
+- one of its exports must have a `connector-configure` tag. This export will be called the **configurator** export.
 - it may have exactly one export with the `connector-load` tag. If more exports have the same tag, they will be ignored. This export will be called the **load** export.
 - the **load** export must have two input ports: `instruction: LLMContent` and `context: LLMContext[]` and one `context: LLMContent[]` output port.
 - it may have exactly one export with the `connector-save` tag. If more exports have the same tag, they will be ignored. This export will be called the **save** export.
@@ -20,19 +20,37 @@ When a BGL file has the "published" tag in its metadata, this tells Breadboard t
 
 ## Creating a connector instance
 
-Similar to type/instance distinction in programming, each connector represents a type of connection. To make an instance of a connector, the user goes to the asset organizer and selects "Add Connector", then picks from the list of published connectors. The connector may optionally present UI to help with initialization. When the user submits the form, the initialization process begins (some UX affordance). Once initialized, the connector instance shows up in the asset organizer. Just like with other assets, the user can rename or delete it.
+Similar to type/instance distinction in programming, each connector represents a type of connection. To make an instance of a connector, the user goes to the asset organizer and selects "Add Connector", then picks from the list of published connectors. The connector may optionally present UI to help with configuration. When the user submits the form, the configuration process begins (some UX affordance). Once configured, the connector instance shows up in the asset organizer. Just like with other assets, the user can rename or delete it.
 
 ### Implementation details
 
-At the start of initialization, Breadboard calls the describer for the connector's initializer export and uses it create the UI to configure the connector. For instance, the describer might request the user or project name for the Github connector.
+The configuration has three phases:
 
-Once the user submits the configuration, Breadboard invokes the connector's initializer. Here, the initializer can do some additional work that might be necessary to establish an instance. For example, the Semantic Retriever connector might create a new corpus. 
+- **initialize** -- create initial configuration for the connector instance. Here, the configurator can do some additional work that might be necessary to establish an instance. For example, the Semantic Retriever connector might create a new corpus:
 
-Then, Breadboard stores the value that was returned by the initializer as an asset in `/assets/connectors/[instance id]` in Breadboard File System. The asset contains two values:
+- **read** -- read the current state of the configuration. Here, the configurator reads the current instance configuration and returns the schema and the values (very similar to `output` node) that are to be presented to the user for editing. For instance, the describer might request the user or project name for the Github connector.
+
+- **write** - write the values and the configuration supplied and return new configuration value.
+
+When a new instance is created, the sequence of phases unfolds as follows:
+
+1. **initialize** to create initial configuration
+2. **read** to create the edit view for the user
+3. wait for the user to edit and submit changes
+4. **write** to write the changes
+
+When an existing instance is edited, the sequence goes like this:
+
+1. **read** to create the edit view for the user
+2. wait for the user to edit and submit changes
+3. **write** to write the changes
+
+Each phase is an argument to the **configurator** export.
+
+Breadboard stores the value that was returned by at the end of the sequence as an asset in `/assets/connectors/[instance id]` in Breadboard File System. The asset contains two values:
 
 - `url`, which is the URL to the connector BGL
 - `configuration`, which is JSON of the configuration.
-
 
 ## Using a connector with the "@" menu.
 
