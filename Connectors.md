@@ -26,7 +26,7 @@ Similar to type/instance distinction in programming, each connector represents a
 
 The configuration has three phases:
 
-- **initialize** -- create initial configuration for the connector instance. Here, the configurator can do some additional work that might be necessary to establish an instance. For example, the Semantic Retriever connector might create a new corpus:
+- **initialize** -- create initial configuration for the connector instance. Here, the configurator can do some additional work that might be necessary to establish an instance. For example, the Semantic Retriever connector might create a new corpus.
 
 - **read** -- read the current state of the configuration. Here, the configurator reads the current instance configuration and returns the schema and the values (very similar to `output` node) that are to be presented to the user for editing. For instance, the describer might request the user or project name for the Github connector.
 
