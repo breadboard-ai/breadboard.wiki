@@ -10,6 +10,7 @@ Practically, a Connector is a BGL file with multiple [exports](https://github.co
 
 - it must have a `connector` tag in its [metadata](https://github.com/breadboard-ai/breadboard/blob/27f10bad27434f67e5172e8952596972aa4ceba9/packages/types/src/graph-descriptor.ts#L607)
 - it must have at least one export
+- it may have a `connector-singleton` tag in its metadata. This indicates that only one instance of a connector can be created.
 - one of its exports must have a `connector-configure` tag. This export will be called the **configurator** export.
 - it may have exactly one export with the `connector-load` tag. If more exports have the same tag, they will be ignored. This export will be called the **load** export.
 - the **load** export must have two input ports: `instruction: LLMContent` and `context: LLMContext[]` and one `context: LLMContent[]` output port.
