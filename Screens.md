@@ -19,9 +19,19 @@ This is particularly useful in situations when the steps that follow take a long
 
 By default, all outputs of steps are presented as progress screens. The author should have a choice to disable that per step.
 
-## Showing Input
+For steps that invoke tools, tools can present progress screens as well. When the invoking step has its screen-showing disabled, only the steps of tools show up. The author should have an option to disable progress screens for all invoked tools.
+
+## Asking for Input
 
 The **Input** screen matches to a pair of `output` + `input` events from the step that are labeled (TBD how) as "input". The `output` event is an opportunity to show some intermediate results and the `input` event pauses the run to ask user for input.
+
+The "input" event may request the following kinds of information from the user:
+
+- multimodal content (aka `LLMContent`). The author should be able to specify what modalities are preferred/supported and how many (for example, "three images" or "one text")
+- choose one or many from a list of choices. The author provides a list of choices, and specifies the mode ("one" or "many"). Then, the user picks one of them, and the input returns the chosen items back to the step.
+- a combination of the two above -- like a form.
+
+
 
 
 
