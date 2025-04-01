@@ -52,7 +52,7 @@ When presented to the user for the first time, the **Input** screen is **Interac
 
 ## Navigating screens
 
-Throughout the run, the user should be able to navigate across the screens, like pages in a browser. This allows them do things like going back to game instructions on the first screen or just flipping through the various artifacts. The **Input** and **Progress* screens show up as **Complete**.
+Throughout the run, the user should be able to navigate across the screens, like pages in a browser. This allows them do things like going back to game instructions on the first screen or just flipping through the various artifacts. All past **Input** and **Progress** screens show up as **Complete**.
 
 
 
