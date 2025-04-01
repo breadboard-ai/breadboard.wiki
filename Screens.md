@@ -11,7 +11,7 @@ A typical step can produce two types of screens, loosely mapping to the state of
 
 ## Showing Progress
 
-The **Progress** screen matches to an `output` event that is labeled (TBD how) as "progress". The "output" shows some intermediate results. This screen has a "Continue" button on it, which allows the user to pause to examine what before moving on.
+The **Progress** screen matches to an `output` event that is labeled (TBD how) as "progress". The "output" shows some intermediate results. This screen has a "Continue" button on it, which allows the user to pause to examine what is on screen before moving on.
 
 When the **Progress** screen is presented to the user, the run does not stop, which means that multiple screens may be created by the step (or the following steps) while one screen is presented. This allows the author of the flow to create stacks of screens that are shown to the user while the run continues.
 
