@@ -21,7 +21,8 @@ By default, all outputs of steps are presented as progress screens. The author s
 
 For steps that invoke tools, tools can present progress screens as well. When the invoking step has its screen-showing disabled, only the steps of tools show up. The author should have an option to disable progress screens for all invoked tools.
 
-TODO: Describe "default" progress screen.
+In situations where the user clicks "Continue" on all the progress screens (or all steps prior had progress screens disabled), the **Default Progress** screen is shown. This screen will likely have some simple animation (maybe a variant of the graphic from the home page) that tells the user that work is happening, with no buttons or choices beyond that.
+
 
 ## Asking for Input
 
