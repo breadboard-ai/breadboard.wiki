@@ -42,7 +42,7 @@ The "input" event may request the following kinds of information from the user:
 
 Forms allow presenting inputs like "enter content or select `Love it`": the first input is the multimodal to enter content and the second is the single-choice `Love it` option with a single "Continue" button to submit both. 
 
-Like the **Progress* screen, the **Input** screen has two states:
+Like the **Progress** screen, the **Input** screen has two states:
 
 - **Interactive** -- shows the user the input fields and allows the user to make choices and enter content.
 
