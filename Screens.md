@@ -21,6 +21,8 @@ By default, all outputs of steps are presented as progress screens. The author s
 
 For steps that invoke tools, tools can present progress screens as well. When the invoking step has its screen-showing disabled, only the steps of tools show up. The author should have an option to disable progress screens for all invoked tools.
 
+TODO: Describe "default" progress screen.
+
 ## Asking for Input
 
 The **Input** screen matches to a pair of `output` + `input` events from the step that are labeled (TBD how) as "input". The `output` event is an opportunity to show some intermediate results and the `input` event pauses the run to ask user for input.
