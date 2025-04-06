@@ -55,7 +55,18 @@ Breadboard stores the value that was returned by at the end of the sequence as a
 - `url`, which is the URL to the connector BGL
 - `configuration`, which is JSON of the configuration.
 
-## Using a connector with the "@" menu.
+## Calling tools using tools export
+
+The **tools** export provides a way for a connector to provide a list of tools that varies between connector instances. For example the list of tools provided by an "MCP Server" connector will vary based on the MCP Server endpoint URL.
+
+The **tools** export provides discovery and invocation capabilities, separated as methods. The `method` parameter must be passed during **tool** export invocation.
+
+There are two methods:
+
+- `list` -- return a list of tools provided by this connector instance
+- `call` -- invoke a specified tool and return the results
+
+## Using a connector with the "@" menu
 
 When the user opens the "@" menu, they will see connector instances in these forms:
 
@@ -64,7 +75,7 @@ When the user opens the "@" menu, they will see connector instances in these for
 
 When added as an asset, the connector will behave as if it is a regular asset: reading from it will be transparent as if it's a PDF document or text.
 
-When added as tools, the connector exports will behave as the typical Breadboard tools: export arguments will be used to create function call declarations and these functions will be invoked when the LLM decides to do so.
+When added as tools, the **tools** export will be used to manage discovery and invocation of tools.
 
 ### Implementation details sketch
 
