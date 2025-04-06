@@ -25,7 +25,7 @@ Similar to type/instance distinction in programming, each connector represents a
 
 ### Implementation details
 
-The configuration has three phases:
+The configuration has three stage:
 
 - **initialize** -- create initial configuration for the connector instance. Here, the configurator can do some additional work that might be necessary to establish an instance. For example, the Semantic Retriever connector might create a new corpus.
 
@@ -33,7 +33,7 @@ The configuration has three phases:
 
 - **write** - write the values and the configuration supplied and return new configuration value.
 
-When a new instance is created, the sequence of phases unfolds as follows:
+When a new instance is created, the sequence of stage unfolds as follows:
 
 1. **initialize** to create initial configuration
 2. **read** to create the edit view for the user
@@ -46,7 +46,7 @@ When an existing instance is edited, the sequence goes like this:
 2. wait for the user to edit and submit changes
 3. **write** to write the changes
 
-Each phase is an argument to the **configurator** export.
+Each stage is an argument to the **configurator** export.
 
 Breadboard stores the value that was returned by at the end of the sequence as an asset in `/assets/connectors/[instance id]` in Breadboard File System. The asset contains two values:
 
