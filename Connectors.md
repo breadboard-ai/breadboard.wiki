@@ -15,7 +15,9 @@ Practically, a Connector is a BGL file with multiple [exports](https://github.co
 - it may have exactly one export with the `connector-load` tag. If more exports have the same tag, they will be ignored. This export will be called the **load** export.
 - the **load** export must have two input ports: `instruction: LLMContent` and `context: LLMContext[]` and one `context: LLMContent[]` output port.
 - it may have exactly one export with the `connector-save` tag. If more exports have the same tag, they will be ignored. This export will be called the **save** export.
-- the save export must have `context: LLMContent[]` input port and `context: LLMContent[]` output port, passing through the saved data. 
+- the **save** export must have `context: LLMContent[]` input port and `context: LLMContent[]` output port, passing through the saved data. 
+- it may have exactly one export with the `connector-tools` tag. If more exports have the same tag, they will be ignored. This export will be called the **tools** export.
+
 
 When a BGL file has the "published" tag in its metadata, this tells Breadboard that this file is a published connector and it is ready to be used. 
 
