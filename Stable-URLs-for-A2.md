@@ -35,10 +35,19 @@ embed://a2/[filename].bgl.json
 
 To ensure that the existing BGLs work with the new setup, we'll take a three-step approach:
 
-Step 1: Allow the new A2 steps to operate side-by-side with the existing ones served from the `@shared` user space, with all new instances created using the new stable URLs.
+**Step 1**: Allow the new A2 steps to operate side-by-side with the existing ones served from the `@shared` user space, with all new instances created using the new stable URLs.
 
-Step 2: Remap all references to old A2 steps with the ones to the new URL.
+This will involve:
+- switching the fast access, component selector, and organizer UI bits to only draw from the A2 board server
+- manually replacing internal (within A2) references to A2 exports with stable URLs.
 
-Step 3: Remove `@shared` user BGLs from the server
+**Step 2**: Remap all references to old A2 steps with the ones to the new URL.
 
+- writing a script to allow remapping steps (fix [#4917](https://github.com/breadboard-ai/breadboard/issues/4917))
+- running that script on existing deployments
+- verifying there are no more old A2 references
+
+**Step 3**: Remove `@shared` user BGLs from the server
+
+- deleting the BGL files.
 
