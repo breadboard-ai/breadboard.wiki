@@ -1,3 +1,26 @@
-The current problems we're experiencing stem from the fact that A2 paths change based on the environment (prod/dev) and the prod deployment of A2 requires a special user "@shared". The problem with the former is two-fold: 1) to push to prod, we have to manually adjust all URLs in the BGL files to point to a different location, which is super-fiddly and 2) there may be duplicates or triplicates of A2 steps/tools appearing in user menu. The problem with the latter is that as we move closer to the unique IDs for BGL, we need the user IDs less and less.
+The current problems we're experiencing stem from the fact that A2 paths change based on the environment (prod/dev) and the prod deployment of A2 requires a special user "@shared". The problem with the former is two-fold: 1) to push to prod, we have to manually adjust all URLs in the BGL files to point to a different location, which is super-fiddly and 2) there may be duplicates or triplicates of A2 steps/tools appearing in user menu. The problem with the latter is that as we move closer to the unique IDs for BGL, we need the user IDs less and less, and the presence of "@shared" prevents us from removing user IDs from paths, etc.
+
+
+To solve for this, we'd like to introduce stable URLs for all BGL files in the A2 framework.
+
+## The approach
+
+The general approach is:
+1) create a special read-only "board server" that provides a stable URL for the A2 BGL files. This server will be assembled at compile time and all the BGL files from it are preloaded.
+2) make sure that only BGL files from this stable URL are recognized as the official "A2" bits.
+
+This solution will allow us to address all of the issues above.
+
+## Implementation details
+
+There are two parts: the embedded board server and the translation of existing steps to the new format.
+
+The embedded board server is a new package, `@breadboard-ai/embedded-board-server`, which allows taking a bunch of BGL files and turning them into a read-only server with stable URL. The URL format is:
+
+```
+embed://[server-name]/[filename].bgl.json
+```
+
+For A2, the instance of the embedded board server will be `std` (for "standard")
 
 
