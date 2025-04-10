@@ -51,3 +51,19 @@ This will involve:
 
 - deleting the BGL files.
 
+## Developing A2
+
+To develop A2 in the new stable URL world:
+
+- start Visual Editor (the Unified Server will not work)
+
+```sh
+(cd packages/visual-editor && npm run dev)
+```
+
+- mount the `a2/bgl` directory as a file system board server
+
+- make changes in the A2 files
+
+- reload the page for them to take change
+
