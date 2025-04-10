@@ -21,6 +21,10 @@ The embedded board server is a new package, `@breadboard-ai/embedded-board-serve
 embed://[server-name]/[filename].bgl.json
 ```
 
-For A2, the instance of the embedded board server will be `std` (for "standard")
+For A2, the `server-name` will be `a2`, so all URLs will be of the format
+
+```
+embed://a2/[filename].bgl.json
+```
 
 
