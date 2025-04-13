@@ -124,7 +124,8 @@ export type ConnectorInfo<
    * The configuration of the connector
    */
   configuration: C;
-};```
+};
+```
 
 ## Relevant Concepts
 
