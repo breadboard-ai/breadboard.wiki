@@ -90,15 +90,41 @@ The A2 framework reads the file at the path, which should contain the URL to the
 
 Passing `instruction` and `context` allows "contextual assets": we can let the asset export adjust what it returns based on them. For instance, it could make an additional LLM call inside of the tool to generate a search query for Google Drive connector, so that it returns back not the entire folder contents, but only entries that match the query.
 
+## Using connector to save outputs
 
+When selecting a connector to save outputs, the usage pattern is similar, but instead of assets and tools, only the connectors that are "savable" show. 
 
+The connector is **savable** when it:
+- has a **save** export
+- the **save** export reports that this instance accepts saving outputs
 
+### Implementation details
 
+The **save** export accepts a `method` parameter, which can be one of these two values:
 
+- `canSave` -- when this value is supplied, the export will return a boolean `canSave` output that reports whether or not this particular instance of a connector can be saved
+- `save` -- when this value is supplied, the export will attempt to save the value provided in the `context` prarameter into the connector.
 
-## Using connector in "Save Outputs" step
+Other parameters supplied:
+- `context` -- the `LLMContent[]` of the data to save (ignored when `canSave` is used)
+- `id` -- the id of the connector instance
+- `info` -- the connector instance info.
 
-In "Save Outputs" step, the usage pattern is similar, but instead of assets and tools, only the connectors that have **save** exports show up. By selecting one or more connectors, the user specifies where to save the incoming context.
+The `info` parameter structure is:
+
+```ts
+export type ConnectorInfo<
+  C extends Record<string, JsonSerializable> = Record<string, JsonSerializable>,
+> = {
+  /**
+   * The URL of the connector
+   */
+  url: string;
+  /**
+   * The configuration of the connector
+   */
+  configuration: C;
+};```
 
 ## Relevant Concepts
 
