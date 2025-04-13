@@ -105,6 +105,8 @@ The **save** export accepts a `method` parameter, which can be one of these two 
 - `canSave` -- when this value is supplied, the export will return a boolean `canSave` output that reports whether or not this particular instance of a connector can be saved
 - `save` -- when this value is supplied, the export will attempt to save the value provided in the `context` prarameter into the connector.
 
+If the parameter is not supplied, the export must return an error.
+
 Other parameters supplied:
 - `context` -- the `LLMContent[]` of the data to save (ignored when `canSave` is used)
 - `id` -- the id of the connector instance
