@@ -35,7 +35,7 @@ The configuration has the following  methods:
 
 - **write** - write the values and the configuration supplied and return new configuration value.
 
-- **preview** -- similar to **read**, except it returns a simple LLMContent[] value that can be shown as a preview of the connector instance's current state. 
+- **preview** -- similar to **read**, except it returns an `LLMContent` value that can be shown as a preview of the connector instance's current state. 
 
 When a new instance is created, the methods are called in this sequence:
 
