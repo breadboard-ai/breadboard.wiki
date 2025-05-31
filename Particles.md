@@ -89,6 +89,11 @@ type GroupParticle = {
   type?: string;
 };
 
+type Particle =
+  | TextParticle
+  | DataParticle
+  | GroupParticle;
+
 type ParticleMap = Map<string, Particle>;
 
 ```
