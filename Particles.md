@@ -24,9 +24,9 @@ Additionally, there's a **Pipe** layer that handles the shuttling of particles 
 ```mermaid
 flowchart BT
     u["UI code"]
-    v["Receiver"]
+    v["Receiver (View)"]
     t["Pipe"]
-    mc["Emitter"]
+    mc["Emitter (Model + Controller)"]
     l["LLM-generated code"]
     subgraph Sandbox
       l -- "Calls to produce particles" --> mc
