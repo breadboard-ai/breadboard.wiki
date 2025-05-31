@@ -43,9 +43,54 @@ The communication also goes in the other direction (TBD).
 
 ## Particle Types
 
+Particles are meant to be very lightweight data structures.
+
 There are three types of particle:
 
 - **Text** particle represents text information of various types: HTML, markdown, plain text, JSON, etc.
 - **Data** particle represents binary information, like media or anything that requires rendering-specific handling (PDF document, Google Drive file, etc.)
 - **Group** particle represents a logical grouping of particles (think `div`). 
+
+Here are their type definitions:
+
+```ts
+type TextParticle = {
+  /**
+   * Content of the particle.
+   */
+  text: string;
+  /**
+   * The type of the content. If omitted, "text/markdown" is assumed.
+   */
+  mimeType?: string;
+} 
+
+type DataParticle = {
+  /**
+   * A URL that points to the data.
+   */
+  data: string;
+  /**
+   * The type of the data.
+   */
+  mimeType: string;
+}
+
+type GroupParticle = {
+  /**
+   * The sub-particles that are part of this group.
+   */
+  group: ParticleMap;
+  /**
+   * The type of a group. Allows the particle to be bound to a particular
+   * UI element. Optional. If not specified, the group particle doesn't have
+   * an opinion about its type (think "generic grouping").
+   * Type is immutable once created.
+   */
+  type?: string;
+};
+
+type ParticleMap = Map<string, Particle>;
+
+```
 
