@@ -114,5 +114,5 @@ One of the key desired properties of the design is the ability for the **Emitter
 
 To achieve this, the **Emitter** sends particles as a stream of changes to the **Pipe** layer, and then these changes are applied to the particle tree by the **Receiver**.
 
-So, the **Emitter** layer API for sending particles looks more like a stream, while the **Receiver* layer API looks like a tree.
+So, the **Emitter** layer API for sending particles looks more like a stream, while the **Receiver** layer API looks like a tree.
 
