@@ -118,7 +118,9 @@ So, the **Emitter** layer API for sending particles acts more like writing to a 
 
 ## Particle Beam
 
-The API for the **Emitter** layer combines stream-writing-like properties and DOM manipulation in one API. Here's a sketch:
+The API for the **Emitter** layer combines stream-writing-like properties and DOM manipulation in one API. It allows creating **Particle Beams**: the instances that are backed by streams that connect to the **Pipe** layer.
+
+Here's an API sketch (TBD):
 
 ```js
 // creates a new Group particle implicitly
