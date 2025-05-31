@@ -108,11 +108,12 @@ Also, because **Group** particle may contain other particles, it allows producin
 
 Thus, the structure that **Receiver** presents to its consumer is one or more instances of particle trees, with the **Group** particle serving as the **root** of each tree.
 
-## Particle Beams
+## Streams to Trees
 
 One of the key desired properties of the design is the ability for the **Emitter** to continue updating a particle tree that it drives, and for these changes to be reflected on the **Receiver** side.
 
-To achieve this, the **Emitter** sends particles as a stream of changes to the **Pipe** layer, and then these changes are applied to the particle tree by the **Receiver**.
+To achieve this, the **Emitter** sends particles as a stream of changes to the **Pipe** layer, and then these changes are applied to the tree by the **Receiver**.
 
-So, the **Emitter** layer API for sending particles looks more like a stream, while the **Receiver** layer API looks like a tree.
+So, the **Emitter** layer API for sending particles acts more like writing to a stream, while the **Receiver** layer API looks like reading a tree (the particle tree).
+
 
