@@ -17,7 +17,7 @@ Because the sandbox is the key design constraint, it figures prominently in the 
 - The **Model + Controller**, which is located inside of the sandbox
 - The **View**, which is located outside of the sandbox.
 
-The atomic unit is a **Particle**, representing a chunk of information. **Model + Controller** produces particles and **View** consumes them.
+The atomic unit is a **Particle**, representing a chunk of information to be presented in the UI. Each particle has semantics associated with it. **Model + Controller** produces particles and **View** consumes them.
 
 Additionally, there's a **Transport** layer that handles the shuttling of particles between the **Model+Controller** and the **View** layers.
 
@@ -41,4 +41,11 @@ flowchart BT
 
 The communication also goes in the other direction (TBD).
 
+## Particle Types
+
+There are three types of particle:
+
+- **Text** particle represents text information of various types: HTML, markdown, plain text, JSON, etc.
+- **Data** particle represents binary information, like media or anything that requires rendering-specific handling (PDF document, Google Drive file, etc.)
+- **Group** particle represents a logical grouping of particles (think `div`). 
 
