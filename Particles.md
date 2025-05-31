@@ -80,7 +80,7 @@ type GroupParticle = {
   /**
    * The sub-particles that are part of this group.
    */
-  group: ParticleMap;
+  group: Map<ParticleIdentifier, Particle>;
   /**
    * The type of a group. Allows the particle to be bound to a particular
    * UI element. Optional. If not specified, the group particle doesn't have
@@ -94,7 +94,7 @@ type Particle =
   | DataParticle
   | GroupParticle;
 
-type ParticleMap = Map<string, Particle>;
+type ParticleIdentifier = string;
 
 ```
 
