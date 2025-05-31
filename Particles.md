@@ -48,7 +48,7 @@ Particles are meant to be very lightweight data structures.
 There are three types of particle:
 
 - **Text** particle represents text information of various types: HTML, markdown, plain text, JSON, etc.
-- **Data** particle represents binary information, like media or anything that requires rendering-specific handling (PDF document, Google Drive file, etc.)
+- **Data** particle represents binary information, like media (audio/video/image) or anything that requires rendering-specific handling (PDF document, Google Drive file, etc.)
 - **Group** particle represents a logical grouping of particles (think `div`). 
 
 Here are their type definitions:
