@@ -25,9 +25,13 @@ flowchart BT
     t["Transport"]
     mc["Model + Controller"]
     l["LLM-generated code"]
-    l -- "Calls to produce particles" --> mc
+    subgraph Sandbox
+      l -- "Calls to produce particles" --> mc
+    end
     mc -- "Uses to send particles" --> t
     t -- "Provides received particles" --> v
-    v -- "Presents signal-backed structure for rendering" --> u  
+    subgraph Outside of sandbox
+      v -- "Presents signal-backed structure for rendering" --> u
+    end
 
 ```
