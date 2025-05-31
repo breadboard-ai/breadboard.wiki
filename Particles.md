@@ -16,7 +16,7 @@ Because the sandbox is the key design constraint, it figures prominently in the 
 - The **Model + Controller**, which is located inside of the sandbox
 - The **View**, which is located outside of the sandbox.
 
-Additionally, there's a **Transport** layer that handles shuttling the particles between the **Model+Controller** and the **View** layers.
+Additionally, there's a **Transport** layer that handles the shuttling of the particles between the **Model+Controller** and the **View** layers.
 
 
 
