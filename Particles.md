@@ -85,7 +85,6 @@ type GroupParticle = {
    * The type of a group. Allows the particle to be bound to a particular
    * UI element. Optional. If not specified, the group particle doesn't have
    * an opinion about its type (think "generic grouping").
-   * Type is immutable once created.
    */
   type?: string;
 };
