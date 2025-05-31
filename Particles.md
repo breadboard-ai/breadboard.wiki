@@ -102,7 +102,7 @@ type ParticleIdentifier = string;
 
 ## Particle Trees
 
-The **Group** particle plays a significant role at the **Receiver** layer. In particular, the `group` property being a `Map` is where the signals come in: its concrete implementation is a [`SignalMap`](https://github.com/proposal-signals/signal-utils?tab=readme-ov-file#map), which allows UI to have both reactivity and stable rendering order for the elements of the group using Map's keys (using Lit [`repeat`](https://lit.dev/docs/templates/directives/#repeat) directive, for example).
+The **Group** particle plays a significant role at the **Receiver** layer. In particular, the `group` property being a `Map` is where the signals come in: its concrete implementation is a [`SignalMap`](https://github.com/proposal-signals/signal-utils?tab=readme-ov-file#map), which allows UI to have both reactivity and rendering stability for the elements of the group using Map's keys (using Lit [`repeat`](https://lit.dev/docs/templates/directives/#repeat) directive, for example).
 
 Also, because **Group** particle may contain other particles, it allows producing a **Particle Tree**: a hierarchy of particles that represents the information that the **Emitter** wants to convey.
 
