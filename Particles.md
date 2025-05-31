@@ -116,4 +116,29 @@ To achieve this, the **Emitter** sends particles as a stream of changes to the *
 
 So, the **Emitter** layer API for sending particles acts more like writing to a stream, while the **Receiver** layer API looks like reading a tree (the particle tree).
 
+## Particle Beam
+
+The API for the **Emitter** layer combines stream-writing-like properties and DOM manipulation in one API. Here's a sketch:
+
+```js
+// creates a new Group particle implicitly
+// "type" allows specifying Group type.
+const beam = new Beam({ type: "info" });
+beam.open();
+// adds a new particle to the beam's root Group
+beam.append("config", Particle.json({ icon, title }));
+// and another one
+beam.append("input", Particle.json(input));
+// and another one
+beam.append("output", Particle.fromLLLMContent(content));
+/// now insert something in front of another particle
+beam.insertBefore("input", "progress", Particle.text("updating"));
+// ... do some work
+// remove the input progress indicator.
+beam.remove("progress");
+// close the stream
+beam.close();
+
+```
+
 
