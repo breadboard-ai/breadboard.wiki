@@ -116,7 +116,7 @@ To achieve this, the **Emitter** sends particles as a stream of changes to the *
 
 So, the **Emitter** layer API for sending particles acts more like writing to a stream, while the **Receiver** layer API looks like reading a tree (the particle tree).
 
-## Particle Beam
+## Particle Beams
 
 The API for the **Emitter** layer combines stream-writing-like properties and DOM manipulation in one API. It allows creating **Particle Beams**: the instances that are backed by streams that connect to the **Pipe** layer.
 
