@@ -104,5 +104,5 @@ type ParticleIdentifier = string;
 
 Despite being listed last, the **Group** particle is the load-bearing part of the whole thing. In particular, the `group` property being a `Map` is where the signals come in: its concrete implementation can be a [`SignalMap`](https://github.com/proposal-signals/signal-utils?tab=readme-ov-file#map), which allows UI to have both reactivity and stable rendering order using Map's keys (using Lit [`repeat`](https://lit.dev/docs/templates/directives/#repeat) directive, for example).
 
-The structure that **Receiver** presents to its consumer is a **Particle Tree**, with the **Group** particle serving as the root.  
+The structure that **Receiver** presents to its consumer is one or more instances of **Particle Trees**, with the **Group** particle serving as the root of each tree.
 
