@@ -8,6 +8,7 @@ The following assertions comprise the guiding principles of the toolkit design:
   - must be able to do so asynchronously (though with minimal latency) from the code that renders UI;
   - must not be able to operate directly on the UI.
 * **Separate rendering from semantics** -- The oldie-but-goodie from HTML, but now with feeling. Code that renders UI must have control in how UI is presented. Code that drives UI must be able to provide the semantics of what it's trying to convey, but not the exact rendering.
+* **Signals are the future** -- it looks like signals are the future of Web UI, so might as well wholeheartedly adopt them. 
 * **Prefer concrete use cases** -- use the concrete use cases from implementations (like the Breadboard project) to inform priorities and overall shape of design. Theoretical explorations are great, but practical problems are better.
 
 ## Overall Approach
