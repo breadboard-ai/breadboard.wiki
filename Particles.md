@@ -14,19 +14,19 @@ The following assertions comprise the guiding principles of the toolkit design:
 ## Overall Approach
 
 Because the sandbox is the key design constraint, it figures prominently in the overall approach. Very loosely speaking, Particles splits the typical MVC setup into two layers:
-- The **Model + Controller**, which is located inside of the sandbox
-- The **View**, which is located outside of the sandbox.
+- The **Emitter**, a Model + Controller combination, located inside of the sandbox
+- The **Receiver**, a View, located outside of the sandbox.
 
-The atomic unit is a **Particle**, representing a chunk of information to be presented in the UI. Each particle has semantics associated with it. **Model + Controller** produces particles and **View** consumes them.
+The atomic unit is a **Particle**, representing a chunk of information to be presented in the UI. Each particle has semantics associated with it. **Emitter** produces particles and **Receiver** consumes them.
 
-Additionally, there's a **Transport** layer that handles the shuttling of particles between the **Model+Controller** and the **View** layers.
+Additionally, there's a **Transport** layer that handles the shuttling of particles between the **Emitter** and the **Receiver** layers.
 
 ```mermaid
 flowchart BT
     u["UI code"]
-    v["View"]
+    v["Receiver"]
     t["Transport"]
-    mc["Model + Controller"]
+    mc["Emitter"]
     l["LLM-generated code"]
     subgraph Sandbox
       l -- "Calls to produce particles" --> mc
