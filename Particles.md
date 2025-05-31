@@ -134,7 +134,7 @@ beam.append("config", Particle.json({ icon, title }));
 // and another one
 beam.append("input", Particle.json(input));
 // and another one
-beam.append("output", Particle.fromLLLMContent(content));
+beam.append("output", Particle.fromLLMContent(content));
 /// now insert something in front of another particle
 beam.insertBefore("input", "progress", Particle.text("updating"));
 // ... do some work
