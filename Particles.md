@@ -19,13 +19,13 @@ Because the sandbox is the key design constraint, it figures prominently in the 
 
 The atomic unit is a **Particle**, representing a chunk of information to be presented in the UI. Each particle has semantics associated with it. **Emitter** produces particles and **Receiver** consumes them.
 
-Additionally, there's a **Transport** layer that handles the shuttling of particles between the **Emitter** and the **Receiver** layers.
+Additionally, there's a **Pipe** layer that handles the shuttling of particles between the **Emitter** and the **Receiver** layers.
 
 ```mermaid
 flowchart BT
     u["UI code"]
     v["Receiver"]
-    t["Transport"]
+    t["Pipe"]
     mc["Emitter"]
     l["LLM-generated code"]
     subgraph Sandbox
@@ -102,7 +102,7 @@ type ParticleIdentifier = string;
 
 ## Particle Trees
 
-Despite being listed last, the **Group** particle is load-bearing. In particular, the `group` property being a `Map` is where the signals come in: its concrete implementation is a [`SignalMap`](https://github.com/proposal-signals/signal-utils?tab=readme-ov-file#map), which allows UI to have both reactivity and stable rendering order for the elements of the group using Map's keys (using Lit [`repeat`](https://lit.dev/docs/templates/directives/#repeat) directive, for example).
+The **Group** particle plays a significant at the **Receiver** layer. In particular, the `group` property being a `Map` is where the signals come in: its concrete implementation is a [`SignalMap`](https://github.com/proposal-signals/signal-utils?tab=readme-ov-file#map), which allows UI to have both reactivity and stable rendering order for the elements of the group using Map's keys (using Lit [`repeat`](https://lit.dev/docs/templates/directives/#repeat) directive, for example).
 
 Also, because **Group** particle may contain other particles, it allows producing a **Particle Tree**: a hierarchy of particles that represents the information that the **Emitter** wants to convey.
 
@@ -110,4 +110,9 @@ Thus, the structure that **Receiver** presents to its consumer is one or more in
 
 ## Particle Beams
 
-As the **Emitter** updates a particle tree, the changes are reflected on the **Receiver** side. This is accomplished through 
+One of the key desired properties of the design is the ability for the **Emitter** to continue updating a particle tree that it drives, and for these changes to be reflected on the **Receiver** side.
+
+To achieve this, the **Emitter** sends particles as a stream of changes to the **Pipe** layer, and then these changes are applied to the particle tree by the **Receiver**.
+
+So, the **Emitter** layer API for sending particles looks more like a stream, while the **Receiver* layer API looks like a tree.
+
