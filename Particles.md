@@ -39,7 +39,9 @@ flowchart BT
 
 ```
 
-The communication also goes in the other direction (TBD).
+The communication also goes in the other direction, facilitating events, sent by the UI back to code that drives the UI
+
+// TODO: Invent this.
 
 ## Particle Types
 
