@@ -18,5 +18,16 @@ Because the sandbox is the key design constraint, it figures prominently in the 
 
 Additionally, there's a **Transport** layer that handles the shuttling of the particles between the **Model+Controller** and the **View** layers.
 
+```mermaid
+flowchart BT
+    u["UI code"]
+    v["View"]
+    t["Transport"]
+    mc["Model + Controller"]
+    l["LLM-generated code"]
+    l -- "Calls to produce particles" --> mc
+    mc -- "Uses to send particles" --> t
+    t -- "Provides received particles" --> v
+    v -- "Presents signal-backed structure for rendering" --> u  
 
-
+```
