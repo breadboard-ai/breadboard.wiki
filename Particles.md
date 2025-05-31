@@ -12,8 +12,11 @@ The following assertions comprise the guiding principles of the toolkit design:
 
 ## Overall Approach
 
-Because the sandbox is the key design constraint, it figures prominently in the overall approach. Very loosely speaking, Particles splits the typical MVC into two chunks:
-- Model + Controller, which is located inside of the sandbox
-- View, which is located outside of the sandbox.
+Because the sandbox is the key design constraint, it figures prominently in the overall approach. Very loosely speaking, Particles splits the typical MVC setup into two layers:
+- The **Model + Controller**, which is located inside of the sandbox
+- The **View**, which is located outside of the sandbox.
+
+Additionally, there's a **Transport** layer that handles shuttling the particles between the **Model+Controller** and the **View** layers.
+
 
 
