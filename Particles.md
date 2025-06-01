@@ -131,26 +131,45 @@ To manage the creation and manipulation of these particle streams, the Emitter l
 
 This API aims to provide a DOM-like manipulation experience for the Emitter, but operating on an abstract, semantic representation (the particle stream) rather than directly on UI elements.
 
-Here's an API sketch (TBD):
+Here's an API sketch (TBD). In this particular case, the sandbox is calling Gemini API and wants to provide updates to the user.
 
 ```js
-// creates a new Group particle implicitly
-// "type" allows specifying Group type.
-const beam = new Beam({ type: "info" });
-beam.open();
-// adds a new particle to the beam's root Group
-beam.append("config", Particle.json({ icon, title }));
-// and another one
-beam.append("input", Particle.json(input));
-// and another one
-beam.append("output", Particle.fromLLMContent(content));
-/// now insert something in front of another particle
-beam.insertBefore("input", "progress", Particle.text("updating"));
-// ... do some work
-// remove the input progress indicator.
-beam.remove("progress");
-// close the stream
-beam.close();
+// in sandbox
+async function callGemini(emitter: Emitter, inputs: GeminiInputs) {
+  // Here, the beam is either created or acquired.
+  // Beam -> generic GrouParticle.
+  // This allows having a  single group being shared across different
+  // callsites. All the rules of stomping over ids apply, so the
+  // consumer needs to be careful.
+  const beam = await emitter.beam("console");
+  if (!ok(beam)) return beam;
+  // Create a group particle that represents an update.
+  const info = new Map<ParticleIdentifier, Particle>();
+  // The renderer of the update expects four properties:
+  // - config -- contains icon and title to show in the header of the update
+  // - input -- the JSON of the input, submitted to the API
+  // - progress -- the ephemeral progress indicator (markdown)
+  // - output - a GroupParticle containing the output
+  info.set("config", fromJson({ title: "Call Gemini API", icon: "spark" }));
+  info.set("input", fromJson(inputs));
+  info.set("progress", { text: "Waiting for response..." });
+  // The type = "info" is defines the meaning of this group particle.
+  const id = await beam.append({ group: info, type: "info " });
+  if (!ok(id)) return id;
+  // ... invoke gemini API.
+  const output = await gemini(inputs);
+  // The `output` is an LLMContent, so we create another GroupParticle for it,
+  // using a helper function (implemented elsewhere)
+  const outputGroup = fromLLMContent(output);
+  // Now, we need to update the `info` with `outputs` and remove `progress`.
+  // Since `info` isn't reactive on the Emitter end, instead of doing this:
+  //    info.set("output", outputGroup);
+  //    info.delete("progress");
+  // We need to do this:
+  await beam.append(outputGroup, [id, "output"]);
+  await beam.remove([id, "progress"]);
+  await beam.close();
+}
 
 ```
 
