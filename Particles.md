@@ -123,9 +123,11 @@ A key requirement is the ability for the Emitter to dynamically update the UI ov
 
 This means the Emitter's API for sending particles feels like writing to a stream, while the Receiver's API (and the structure it exposes to the UI rendering code) looks like a reactive, readable tree.
 
-## Particle Beams
+## Emitter API: Particle Beams
 
-The API for the **Emitter** layer combines stream-writing-like properties and DOM manipulation in one API. It allows creating **Particle Beams**: the instances that are backed by streams that connect to the **Pipe** layer.
+To manage the creation and manipulation of these particle streams, the Emitter layer will feature an API centered around *Particle Beams*. A Particle Beam represents an instance of a stream that connects to the Pipe layer, typically corresponding to a root Group particle in the particle tree.
+
+This API aims to provide a DOM-like manipulation experience for the Emitter, but operating on an abstract, semantic representation (the particle stream) rather than directly on UI elements.
 
 Here's an API sketch (TBD):
 
