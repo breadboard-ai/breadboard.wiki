@@ -131,9 +131,47 @@ To manage the creation and manipulation of these particle streams, the Emitter l
 
 This API aims to provide a DOM-like manipulation experience for the Emitter, but operating on an abstract, semantic representation (the particle stream) rather than directly on UI elements.
 
-Here's an API sketch (TBD). In this particular case, the sandbox is calling Gemini API and wants to provide updates to the user.
+Here's an API sketch (TBD):
 
-```js
+```ts
+type BeamIdentifier = string;
+
+type Emitter = {
+  /**
+   * Creates or gets existing beam with specified id.
+   *
+   * @param id
+   */
+  beam(id: BeamIdentifier): Promise<Outcome<Beam>>;
+};
+
+type Beam = {
+  close(): Promise<Outcome<void>>;
+  append(
+    particle: Particle,
+    id?: ParticleIdentifier | ParticleIdentifier[]
+  ): Promise<Outcome<ParticleIdentifier>>;
+  insert(
+    particle: Particle,
+    before: ParticleIdentifier | undefined,
+    id?: ParticleIdentifier
+  ): Promise<Outcome<ParticleIdentifier>>;
+  remove(
+    id: ParticleIdentifier | ParticleIdentifier[]
+  ): Promise<Outcome<Particle>>;
+};
+
+
+/**
+ * Cloned from breadboard
+ */
+export type Outcome<T> = T | { $error: string };
+
+```
+
+Here's sample of how it might be used. In this particular case, the sandbox is calling Gemini API and wants to provide updates to the user.
+
+```ts
 // in sandbox
 async function callGemini(emitter: Emitter, inputs: GeminiInputs) {
   // Here, the beam is either created or acquired.
