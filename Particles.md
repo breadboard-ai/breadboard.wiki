@@ -109,18 +109,19 @@ The **Group** particle is fundamental to how the Receiver organizes and presents
 -  React efficiently to changes within the group (additions, removals, updates to child particles).
 -  Maintain rendering stability for the elements of the group by using the `ParticleIdentifier` (the Map's keys) for identity (e.g., with  Lit [`repeat`](https://lit.dev/docs/templates/directives/#repeat) directive).
 
+Since **Group** particles can contain other particles, including other **Group** particles, they naturally form a **Particle Tree**. This tree is a hierarchical representation of the information that the Emitter intends to convey. The Receiver layer ultimately presents one or more such particle trees to the UI rendering code, with a **Group** particle serving as the root of each tree.
 
-Also, because **Group** particle may contain other particles, it allows producing a **Particle Tree**: a hierarchy of particles that represents the information that the **Emitter** wants to convey.
+## Dynamic Updates: From Streams to Trees
 
-Thus, the structure that **Receiver** presents to its consumer is one or more instances of particle trees, with the **Group** particle serving as the **root** of each tree.
+A key requirement is the ability for the Emitter to dynamically update the UI over time. The LLM-generated logic might produce information incrementally or react to new inputs. Particles facilitate this through a streaming mechanism:
 
-## Streams to Trees
+1. The Emitter sends a stream of changes (individual particle creations, updates, or deletions) to the Pipe layer.
 
-One of the key desired properties of the design is the ability for the **Emitter** to continue updating a particle tree that it drives, and for these changes to be reflected on the **Receiver** side.
+2. The Pipe transmits these changes to the Receiver.
 
-To achieve this, the **Emitter** sends particles as a stream of changes to the **Pipe** layer, and then these changes are applied to the tree by the **Receiver**.
+3. The Receiver applies these changes to its internal representation of the particle tree(s).
 
-So, the **Emitter** layer API for sending particles acts more like writing to a stream, while the **Receiver** layer API looks like reading a tree (the particle tree).
+This means the Emitter's API for sending particles feels like writing to a stream, while the Receiver's API (and the structure it exposes to the UI rendering code) looks like a reactive, readable tree.
 
 ## Particle Beams
 
