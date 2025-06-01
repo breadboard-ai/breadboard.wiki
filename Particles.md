@@ -90,6 +90,8 @@ type GroupParticle = {
    * The type of a group. Allows the particle to be bound to a particular
    * UI element. Optional. If not specified, the group particle doesn't have
    * an opinion about its type (think "generic grouping").
+   * If specified, can be used to identify semantics. For example, can be used
+   * to bind to the right custom element. 
    */
   type?: string;
 };
