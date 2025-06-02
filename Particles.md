@@ -134,27 +134,28 @@ This API aims to provide a DOM-like manipulation experience for the Emitter, but
 Here's an API sketch (TBD):
 
 ```ts
+type ParticleIdentifier = string;
+
 type BeamIdentifier = string;
 
 type Emitter = {
   /**
    * Creates or gets existing beam with specified id.
-   *
-   * @param id
    */
   beam(id: BeamIdentifier): Promise<Outcome<Beam>>;
 };
 
 type Beam = {
   close(): Promise<Outcome<void>>;
+  readonly autoIndex: symbol;
   append(
+    id: ParticleIdentifier | ParticleIdentifier[] | symbol,
     particle: Particle,
-    id?: ParticleIdentifier | ParticleIdentifier[]
   ): Promise<Outcome<ParticleIdentifier>>;
   insert(
+    id: ParticleIdentifier | ParticleIdentifier[] | symbol,
     particle: Particle,
     before: ParticleIdentifier | undefined,
-    id?: ParticleIdentifier
   ): Promise<Outcome<ParticleIdentifier>>;
   remove(
     id: ParticleIdentifier | ParticleIdentifier[]
