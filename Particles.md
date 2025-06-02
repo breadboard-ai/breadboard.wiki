@@ -192,7 +192,7 @@ async function callGemini(emitter: Emitter, inputs: GeminiInputs) {
   update.set("input", fromJson(inputs));
   update.set("progress", { text: "Waiting for response..." });
   // The type = "update" is defines the meaning of this group particle.
-  const id = await beam.append({ group: update, type: "update " });
+  const id = await beam.append({ group: update, type: "update" });
   if (!ok(id)) return id;
   // ... invoke gemini API.
   const output = await gemini(inputs);
