@@ -202,7 +202,7 @@ async function callGemini(emitter: Emitter, inputs: GeminiInputs) {
 
   // Create a group particle that represents an update.
   const update = new Map<ParticleIdentifier, Particle>();
-  
+
   // The renderer of the update expects four properties:
   // - config -- contains icon and title to show in the header of the update
   // - input -- the JSON of the input, submitted to the API
@@ -217,7 +217,10 @@ async function callGemini(emitter: Emitter, inputs: GeminiInputs) {
   // The type = "update" is defines the meaning of this group particle.
   // We let the append auto-index, so that it picks a unique index value
   // without us having to worry about stomping over other updates.
-  const id = await beam.append(beam.autoIndex, { group: update, type: "update " });
+  const id = await beam.append(beam.autoIndex, {
+    group: update,
+    type: "update",
+  });
   if (!ok(id)) return id;
 
   // ... invoke gemini API.
@@ -227,7 +230,7 @@ async function callGemini(emitter: Emitter, inputs: GeminiInputs) {
   // GroupParticle for it, using a helper function (implemented elsewhere)
   const outputGroup = fromLLMContent(output);
 
-  // Now, we need to update the update group` with `outputs` and 
+  // Now, we need to update the update group` with `outputs` and
   // remove `progress`.
   // Since the group isn't reactive on the Emitter end, instead of doing this:
   //    info.set("output", outputGroup);
@@ -239,7 +242,6 @@ async function callGemini(emitter: Emitter, inputs: GeminiInputs) {
   // Finally, close this beam. We're done with the update.
   await beam.close();
 }
-
 
 ```
 
