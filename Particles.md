@@ -134,8 +134,6 @@ This API aims to provide a DOM-like manipulation experience for the Emitter, but
 Here's an API sketch (TBD):
 
 ```ts
-type ParticleIdentifier = string;
-
 type BeamIdentifier = string;
 
 type Emitter = {
@@ -146,27 +144,46 @@ type Emitter = {
 };
 
 type Beam = {
+  /**
+   * Closes the beam, flushing and pending updates.
+   */
   close(): Promise<Outcome<void>>;
+
+  /**
+   * Provides a way to tell the operations to automatically create
+   * a unique index for a newly appended/inserted Particle.
+   */
   readonly autoIndex: symbol;
+
+  // Operations
+
+  /**
+   * Appends Particle at the end of the Map. If "id" specified as an array,
+   * uses this array as a path to the GroupParticle in the current tree. 
+   */
   append(
     id: ParticleIdentifier | ParticleIdentifier[] | symbol,
     particle: Particle,
   ): Promise<Outcome<ParticleIdentifier>>;
+
+  /**
+   * Inserts Particle before specified index. If "id" specified as an array,
+   * uses this array as a path to the GroupParticle in the current tree. 
+   */
   insert(
     id: ParticleIdentifier | ParticleIdentifier[] | symbol,
     particle: Particle,
     before: ParticleIdentifier | undefined,
   ): Promise<Outcome<ParticleIdentifier>>;
+
+  /**
+   * Removes specified Particle. If "id" specified as an array,
+   * uses this array as a path to the GroupParticle in the current tree. 
+   */
   remove(
     id: ParticleIdentifier | ParticleIdentifier[]
   ): Promise<Outcome<Particle>>;
 };
-
-
-/**
- * Cloned from breadboard
- */
-export type Outcome<T> = T | { $error: string };
 
 ```
 
