@@ -199,34 +199,47 @@ async function callGemini(emitter: Emitter, inputs: GeminiInputs) {
   // consumer needs to be careful.
   const beam = await emitter.beam("console");
   if (!ok(beam)) return beam;
+
   // Create a group particle that represents an update.
   const update = new Map<ParticleIdentifier, Particle>();
+  
   // The renderer of the update expects four properties:
   // - config -- contains icon and title to show in the header of the update
   // - input -- the JSON of the input, submitted to the API
   // - progress -- the ephemeral progress indicator (markdown)
   // - output - a GroupParticle containing the output
+
+  // Set "config", "input", and "progress" at the beginning of the Gemini call.
   update.set("config", fromJson({ title: "Call Gemini API", icon: "spark" }));
   update.set("input", fromJson(inputs));
   update.set("progress", { text: "Waiting for response..." });
+
   // The type = "update" is defines the meaning of this group particle.
-  const id = await beam.append({ group: update, type: "update" });
+  // We let the append auto-index, so that it picks a unique index value
+  // without us having to worry about stomping over other updates.
+  const id = await beam.append(beam.autoIndex, { group: update, type: "update " });
   if (!ok(id)) return id;
+
   // ... invoke gemini API.
   const output = await gemini(inputs);
-  // The `output` is an LLMContent, so we create another GroupParticle for it,
-  // using a helper function (implemented elsewhere)
+
+  // Now set "output". The value is an LLMContent, so we create another
+  // GroupParticle for it, using a helper function (implemented elsewhere)
   const outputGroup = fromLLMContent(output);
+
   // Now, we need to update the update group` with `outputs` and 
   // remove `progress`.
   // Since the group isn't reactive on the Emitter end, instead of doing this:
   //    info.set("output", outputGroup);
   //    info.delete("progress");
   // We need to do this:
-  await beam.append(outputGroup, [id, "output"]);
+  await beam.append([id, "output"], outputGroup);
   await beam.remove([id, "progress"]);
+
+  // Finally, close this beam. We're done with the update.
   await beam.close();
 }
+
 
 ```
 
