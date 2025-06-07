@@ -75,7 +75,9 @@ This pattern ensures that Generators and the Renderer are decoupled. A Generator
 
 ## 4. The Particle Format
 
-The fundamental unit of semantic information is the **Particle**. Particles are serializable data structures that form a tree.
+To implement the semantic concepts described above, SUIP uses a lightweight data structure called the **Particle**. Particles form a tree. The collection of all defined particle types and the rendering expectations for each one forms the "semantic language" of the protocol: this language is used to communicate the semantics of the UI.
+
+In particular, the `type` property of a `GroupParticle`, dictates its expected structure and the roles of its children. This is how the abstract idea of a "card" is made concrete: as a `GroupParticle` with `type: "card"`. The Generator uses this language to describe what it wants to show, and the Renderer uses its understanding of this language to decide how to show it.
 
 ### 4.1. Particle Types
 
@@ -99,7 +101,7 @@ There are three primary particle types.
   };
 ```
 
-* **GroupParticle**: Represents a logical grouping of other particles. This is the basis for creating hierarchies.  
+* **GroupParticle**: Represents a logical grouping of other particles. This is the basis for creating semantic structures.  
 
 ```ts
   type GroupParticle = {  
