@@ -13,6 +13,23 @@ The protocol design is guided by the following principles:
 * **Reactivity by Default**: The protocol is designed around a reactive data flow. The Renderer should be able to efficiently update the UI in response to a stream of changes from the Generator.  
 * **Bidirectional Interaction**: The protocol MUST support communication from the Renderer back to the Generator, enabling user interactions (e.g., button clicks, form submissions) to trigger logic within the sandbox.
 
+### 2.1 The Core Idea: Semantic UI
+
+The central principle of SUIP is to separate the *meaning* (semantics) of a UI from its *presentation* (rendering). The Generator does not tell the Renderer to "draw a 2px bordered box with a drop shadow." Instead, it makes a semantic request, like "display a card."
+
+Let's take that "card" component as an example. Semantically, a card is a container for a distinct piece of content with an established structure.
+
+* **The Generator's Request (The "What"):** The Generator describes the *semantic elements* of the card. It might request a card containing a title, an image, a block of text, and a "submit" button. It defines the content and the user interaction (`submit`), but not the appearance.  
+* **The Renderer's Interpretation (The "How"):** The Renderer receives this semantic request. It has complete freedom over the presentation. It might render the card with rounded corners, specific padding, and a blue, branded "submit" button on a desktop view. On a mobile view, it might render the same semantic card with less padding and a full-width button for better usability.
+
+It is crucial to understand that SUIP is the protocol for *using* an established semantic vocabulary, not for *defining* it. Both the Generator and the Renderer must agree on the set of semantic types (like "card") and their expected structures beforehand. The process of defining, negotiating, or distributing this shared knowledge is outside the scope of this protocol.
+
+### 2.2 The "Why": Control and Constraint
+
+As LLMs become increasingly effective at generating raw UI code (e.g., HTML, CSS, JavaScript), the primary challenge shifts from *capability* to *control*. An unconstrained LLM might generate UI that is insecure, off-brand, non-accessible, or simply undesirable. The key motivation for SUIP is to address this by fundamentally constraining the LLM's output. By forcing the Generator to communicate in a limited, semantic vocabulary instead of a Turing-complete rendering language, the host environment retains ultimate authority. It ensures that no matter what the LLM *tries* to do, it can only do what the Renderer *allows* it to do.
+
+Furthermore, this model of control extends to the development of the Renderer itself. Because the Renderer only needs to handle a known, finite set of semantic types, the task of creating the UI components that render these semantics can also be LLM-assisted. For instance, a developer could prompt an LLM to "generate the code for a UI component that renders a 'card' particle," knowing the output will be a self-contained, reviewable, and testable component. This allows for rapid UI development while still maintaining a crucial separation of concerns: the untrusted, sandboxed LLM generates semantic *structures*, while a trusted (potentially LLM-generated but vetted) Renderer implements the *presentation*.
+
 ## 3. Architecture
 
 The protocol defines three core components:
