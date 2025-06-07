@@ -44,6 +44,16 @@ flowchart LR
     Channel -- "Delivers Event Messages" --> Generator
 ```
 
+### 3.1. The Tree-Stream-Tree Data Flow
+
+The fundamental data flow of SUIP follows a **Tree-Stream-Tree** pattern.
+
+1. **Generator Tree(s)**: A Generator constructs a semantic representation of the UI portion it controls as a tree of **Particles**. This may be a **partial tree**, representing only a specific component or section of the overall UI. For security and modularity, a Generator might not have access to the complete UI tree managed by the Renderer.  
+2. **Operation Stream(s)**: Instead of sending its entire tree state at once, each Generator calculates the difference between its current tree state and the last known state of the Renderer. It translates these differences into a sequence of granular **Operation Messages** (`append`, `remove`, `replace`, etc.). This sequence becomes a stream of instructions sent across the Channel. This approach is highly efficient, as it avoids redundant data transfer and allows for dynamic, real-time updates.  
+3. **Renderer Tree**: The Renderer receives streams of operations from **one or more Generators**. It integrates these operations to construct and maintain its own single, coherent local copy of the Particle tree. This consolidated tree acts as a view model, which the Renderer then uses to draw and update the actual UI presented to the user.
+
+This pattern ensures that Generators and the Renderer are decoupled. A Generator only needs to reason about its portion of the semantic tree, while the Renderer processes simple, explicit instructions from multiple sources to keep the UI in sync.
+
 ## 4. The Particle Format
 
 The fundamental unit of semantic information is the **Particle**. Particles are serializable data structures that form a tree.
