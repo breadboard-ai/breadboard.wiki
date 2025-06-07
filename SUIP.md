@@ -119,26 +119,26 @@ The Generator manipulates the particle tree by sending one of the following mess
 
 * **append**: Adds a particle to a group.  
 
-```json
+```
   { "op": "append", "path": ["parent"], "id": "new", "particle": { ... } }
 
 ```
 
 * **insert**: Inserts a particle into a group before a specific sibling.
 
-```json  
+``` 
   { "op": "insert", "path": ["parent"], "id": "new", "particle": { ... }, "before": "sibling" }
 ```
 
 * **remove**: Removes a particle.  
 
-```json
+```
   { "op": "remove", "path": ["parent", "toRemove"] }
 ```
 
 * **replace**: Replaces an existing particle.  
 
-```json
+```
   { "op": "replace", "path": ["parent", "toReplace"], "particle": { ... } }
 ```
 
@@ -146,7 +146,7 @@ The Generator manipulates the particle tree by sending one of the following mess
 
 When a user interaction occurs on an element with a defined EventHandler, the Renderer sends an EventMessage.
 
-```json
+```
 { "type": "event", "handler": "hnd_1", "path": ["p1", "p2"], "payload": { ... } }
 ```
 
