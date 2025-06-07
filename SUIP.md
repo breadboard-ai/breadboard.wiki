@@ -28,7 +28,9 @@ It is crucial to understand that SUIP is the protocol for *using* an established
 
 As LLMs become increasingly effective at generating raw UI code (e.g., HTML, CSS, JavaScript), the primary challenge shifts from *capability* to *control*. An unconstrained LLM might generate UI that is insecure, off-brand, non-accessible, or simply undesirable. The key motivation for SUIP is to address this by fundamentally constraining the LLM's output. By forcing the Generator to communicate in a limited, semantic vocabulary instead of a Turing-complete rendering language, the host environment retains ultimate authority. It ensures that no matter what the LLM *tries* to do, it can only do what the Renderer *allows* it to do.
 
-Furthermore, this model of control extends to the development of the Renderer itself. Because the Renderer only needs to handle a known, finite set of semantic types, the task of creating the UI components that render these semantics can also be LLM-assisted. For instance, a developer could prompt an LLM to "generate the code for a UI component that renders a 'card' particle," knowing the output will be a self-contained, reviewable, and testable component. This allows for rapid UI development while still maintaining a crucial separation of concerns: the untrusted, sandboxed LLM generates semantic *structures*, while a trusted (potentially LLM-generated but vetted) Renderer implements the *presentation*.
+Furthermore, this model of control extends to the development of the Renderer itself. Because the Renderer only needs to handle a known, finite set of semantic types, the task of creating the UI components that render these semantics can also be LLM-assisted.
+
+For instance, a developer could prompt an LLM to "generate the code for a UI component that renders a 'card' particle," knowing the output will be a self-contained, reviewable, and testable component. This allows for rapid UI development while still maintaining a crucial separation of concerns: the untrusted, sandboxed LLM generates semantic *structures*, while a trusted (potentially LLM-generated but vetted) Renderer implements the *presentation*.
 
 ## 3. Architecture
 
