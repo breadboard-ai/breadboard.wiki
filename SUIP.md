@@ -22,7 +22,7 @@ The protocol defines three core components:
 * **The Channel**: A bidirectional communication layer that guarantees reliable and ordered message delivery and enforces the sandbox boundary by transmitting serialized messages between the Generator and the Renderer.
 
 ```mermaid
-flowchart TD  
+flowchart LR
     subgraph "Host Environment"  
         Renderer("Renderer (View)")  
         UI("UI Framework (e.g., Lit, React)")  
