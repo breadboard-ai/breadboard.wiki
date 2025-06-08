@@ -2,7 +2,7 @@
 
 ## 1. Abstract
 
-This document specifies the Semantic UI Protocol (SUIP), a format and protocol for generating user interfaces with Large Language Models (LLMs) or other untrusted code. The protocol establishes a secure, asynchronous, and bidirectional communication channel between a sandboxed **Generator** (the LLM-driven code) and a host **Renderer** (the UI presentation layer). The core principle is the separation of UI *semantics* from UI *rendering*. The Generator emits a stream of semantic data structures, called **Particles**, which the Renderer interprets and presents to the user. This allows the host environment to retain full control over rendering, security, and performance, while enabling the LLM to dynamically drive the UI's content and structure.
+This document specifies the Semantic UI Protocol (SUIP), a format and protocol for generating user interfaces with Large Language Models (LLMs) or other untrusted code. The protocol uses JSON-RPC 2.0 to establish asynchronous and bidirectional communication channel between a sandboxed **Generator** (the LLM-driven code) and a host **Renderer** (the UI presentation layer). The core principle is the separation of UI *semantics* from UI *rendering*. The Generator emits a stream of semantic data structures, called **Particles**, which the Renderer interprets and presents to the user. This allows the host environment to retain full control over rendering, security, and performance, while enabling the LLM to dynamically drive the UI's content and structure.
 
 ## 2. Guiding Principles
 
@@ -36,8 +36,8 @@ For instance, a developer could prompt an LLM to "generate the code for a UI com
 
 The protocol defines three core components:
 
-* **The Generator**: Resides inside the sandbox. This component, driven by LLM-generated code, produces and manipulates a semantic representation of the UI.  
-* **The Renderer**: Resides outside the sandbox. This component receives semantic information from the Generator, renders the actual UI, and forwards user interaction events back to the Generator.  
+* **The Generator**: Resides inside the sandbox. This component, driven by LLM-generated code, produces and manipulates a semantic representation of the UI. It acts as a JSON-RPC client to send UI changes and as a JSON-RPC server to receive UI events
+* **The Renderer**: Resides outside the sandbox. This component receives semantic information from the Generator, renders the actual UI, and forwards user interaction events back to the Generator. It acts as a JSON-RPC server to receive UI changes and as a JSON-RPC client to send UI events.
 * **The Channel**: A bidirectional communication layer that guarantees reliable and ordered message delivery and enforces the sandbox boundary by transmitting serialized messages between the Generator and the Renderer.
 
 ```mermaid
