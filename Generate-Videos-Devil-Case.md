@@ -2,7 +2,7 @@ Fun use case inspired by our friend Aaron: Collaborate with user \+ For each \+ 
 
 * Configuration  
   * Prompt:  
-    * “Generate a list of videos based on the following beat sheet   
+    * “Generate videos for each scene from following list:   
       (@ List of scenes)”  
   * Check the “For Each” checkbox  
   * Check the “Collaborate with user” option  
