@@ -14,9 +14,8 @@ Fun use case inspired by our friend Aaron: Collaborate with user \+ For each \+ 
       * “Regenerate” button at the top of the grid  
         * click to regenerate the whole grid  
       * “Edit” button  
-        * click to edit the prompt that generates the list  
-        * comes from configuration.  
-        * has a chat “genie” that you can engage to collaborate  
+        * click to edit the prompt that generates the list (comes from configuration above).  
+        * has a chat “genie” that you can engage to collaborate to improve the prompt. 
     * each card has  
       * video preview (can click and view)  
       * full prompt that was used to generate video  
