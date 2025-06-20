@@ -26,7 +26,7 @@ Fun use case inspired by our friend Aaron: Collaborate with user \+ For each \+ 
       * “Edit” button  
         * click to edit prompt  
         * has a chat “genie” that you can engage to improve the prompt interactively.  
-          * the “collaborate with user”, but per step  
+          * the “collaborate with user”, but per item in the for-each list  
   * Also, there’s a “Continue” button  
     * click to continue the flow  
     * only exists if there’s another step right after  
