@@ -13,7 +13,7 @@ stateDiagram-v2
     
     working --> succeeded: Success
     working --> failed: Failure
-    working --> interrupted: Node work interrupted
+    working --> interrupted: Node work aborted
     
     waiting --> interrupted: Stopped without submitting inputs
     
