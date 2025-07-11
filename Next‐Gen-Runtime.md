@@ -13,9 +13,9 @@ stateDiagram-v2
     
     working --> succeeded: Success
     working --> failed: Failure
-    working --> interrupted: Interrupted
+    working --> interrupted: Node work interrupted
     
-    waiting --> interrupted: Interrupted
+    waiting --> interrupted: Stopped without submitting inputs
     
     succeeded --> [*]
     failed --> [*]
