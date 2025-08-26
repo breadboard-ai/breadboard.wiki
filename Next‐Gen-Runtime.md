@@ -28,7 +28,7 @@ stateDiagram-v2
 | ready | play\_arrow ![][image2] | autostop ![][image1] | Run this step only | Run this node | working |
 | working | spinner ![][image3] | stop![][image4] | Stop | Abort work | interrupted |
 | waiting | spinner ![][image3] | stop ![][image5] | Stop | Abort work | interrupted |
-| succeeded | play\_arrow ![][image6] | autostop ![][image1] | Run this step only | Run this node (again) | working |
+| succeeded | autorenew ![][image6] | autostop ![][image1] | Run this step only | Run this node (again) | working |
 | failed | autorenew![][image7] | autostop ![][image1] | Re-run this step | Run this node (again) | working |
 | skipped |  | autostop ![][image1] | Stop at this step | Insert one-time breakpoint | inactive / will stop here |
 | interrupted | autorenew![][image7] | autostop ![][image1] | Re-run this step | Run this node (again) | working |
