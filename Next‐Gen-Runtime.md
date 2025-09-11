@@ -22,14 +22,16 @@ stateDiagram-v2
     skipped --> [*]
     interrupted --> [*]
 ```
+
+## Graph States
+
 | Current State | Icon | Hover | Hover text | Action | Next State |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| inactive |  | pause | Stop at this step | Insert one-time breakpoint | inactive / will stop here |
-| ready | play\_arrow | play\_arrow | Run this step only | Run this node | working |
-| working | spinner | stop | Stop | Stop work | interrupted |
-| waiting | spinner | stop | Stop | Stop work | interrupted |
-| succeeded | autorenew | autorenew | Run this step only | Run this node (again) | working |
-| failed | autorenew | autorenew | Re-run this step | Run this node (again) | working |
-| skipped |  | pause | Stop at this step | Insert one-time breakpoint | inactive / will stop here |
-| interrupted | autorenew | autorenew | Re-run this step | Run this node (again) | working |
-| breakpoint | pause | close | Don’t stop at this step | Remove one-time breakpoint | inactive |
+| inactive | grayed-out play\_arrow | Same | None | None | None |
+| ready | play\_arrow | play\_arrow | Run this step only | Restart run from here | working |
+| working | spinner | stop | Stop | Stop run | interrupted |
+| waiting | spinner | stop | Stop | Stop run | interrupted |
+| succeeded | play\_arrow | Same | Restart from here | Restart run from here | working |
+| failed | play\_arrow | Same | Restart from here | Restart run from here | working |
+| skipped | grayed-out play\_arrow | Same | None | None | None |
+| interrupted | play\_arrow | Same | Restart from here | Restart run from here | working |
