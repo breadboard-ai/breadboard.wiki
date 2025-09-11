@@ -41,10 +41,10 @@ stateDiagram-v2
 | Current State | Icon | Hover | Hover text | Action | Next State |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | inactive | disabled play\_circle | disabled play\_circle | None | None | None |
-| ready | play\_circle | play\_circle | Re-run this step | Run this step only | working |
+| ready | play\_circle | play\_circle | Run this step only | Run this step only | working |
 | working | spinner | stop | Stop | Stop | interrupted |
 | waiting | spinner | stop | Stop | Stop | interrupted |
-| succeeded | play\_circle | play\_circle | Re-run this step | Run this step only | working |
-| failed | play\_circle | play\_circle | Re-run this step | Run this step only | working |
+| succeeded | play\_circle | play\_circle | Run this step only | Run this step only | working |
+| failed | play\_circle | play\_circle | Run this step only | Run this step only | working |
 | skipped | disabled play\_circle | disabled play\_circle | None | None | None |
-| interrupted | play\_circle | play\_circle | Re-run this step | Run this step only | working |
+| interrupted | play\_circle | play\_circle | Run this step only | Run this step only | working |
