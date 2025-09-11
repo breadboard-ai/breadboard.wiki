@@ -28,13 +28,13 @@ stateDiagram-v2
 | Current State | Icon | Hover | Hover text | Action | Next State |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | inactive | disabled play\_arrow | disabled play\_arrow | None | None | None |
-| ready | play\_arrow | play\_arrow | Start run here | Restart run from here | working |
+| ready | play\_arrow | play\_arrow | Run from here | Restart run from here | working |
 | working | spinner | stop | Stop | Stop | interrupted |
 | waiting | spinner | stop | Stop | Stop | interrupted |
-| succeeded | play\_arrow | play\_arrow | Start run here | Restart run from here | working |
-| failed | play\_arrow | play\_arrow | Start run here | Restart run from here | working |
+| succeeded | play\_arrow | play\_arrow | Run from here | Restart run from here | working |
+| failed | play\_arrow | play\_arrow | Run from here | Restart run from here | working |
 | skipped | disabled play\_arrow | disabled play\_arrow | None | None | None |
-| interrupted | play\_arrow | play\_arrow | Start run here | Restart run from here | working |
+| interrupted | play\_arrow | play\_arrow | Run from here | Restart run from here | working |
 
 ## In Console
 
