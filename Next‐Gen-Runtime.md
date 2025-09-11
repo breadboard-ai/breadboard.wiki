@@ -23,7 +23,7 @@ stateDiagram-v2
     interrupted --> [*]
 ```
 
-## Graph States
+## In Graph
 
 | Current State | Icon | Hover | Hover text | Action | Next State |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -36,11 +36,11 @@ stateDiagram-v2
 | skipped | disabled play\_arrow | disabled play\_arrow | None | None | None |
 | interrupted | play\_arrow | play\_arrow | Restart from here | Restart run from here | working |
 
-## Console States
+## In Console
 
 | Current State | Icon | Hover | Hover text | Action | Next State |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| inactive | disabled play\_arrow | disabled play\_arrow | None | None | None |
+| inactive | disabled play\_circle | disabled play\_circle | None | None | None |
 | ready | play\_circle | play\_circle | Re-run this step | Run this step only | working |
 | working | spinner | stop | Stop | Stop | interrupted |
 | waiting | spinner | stop | Stop | Stop | interrupted |
