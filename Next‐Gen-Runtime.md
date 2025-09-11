@@ -27,11 +27,24 @@ stateDiagram-v2
 
 | Current State | Icon | Hover | Hover text | Action | Next State |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| inactive | grayed-out play\_arrow | Same | None | None | None |
-| ready | play\_arrow | play\_arrow | Run this step only | Restart run from here | working |
-| working | spinner | stop | Stop | Stop run | interrupted |
-| waiting | spinner | stop | Stop | Stop run | interrupted |
-| succeeded | play\_arrow | Same | Restart from here | Restart run from here | working |
-| failed | play\_arrow | Same | Restart from here | Restart run from here | working |
-| skipped | grayed-out play\_arrow | Same | None | None | None |
-| interrupted | play\_arrow | Same | Restart from here | Restart run from here | working |
+| inactive | disabled play\_arrow | disabled play\_arrow | None | None | None |
+| ready | play\_arrow | play\_arrow | Restart from here | Restart run from here | working |
+| working | spinner | stop | Stop | Stop | interrupted |
+| waiting | spinner | stop | Stop | Stop | interrupted |
+| succeeded | play\_arrow | play\_arrow | Restart from here | Restart run from here | working |
+| failed | play\_arrow | play\_arrow | Restart from here | Restart run from here | working |
+| skipped | disabled play\_arrow | disabled play\_arrow | None | None | None |
+| interrupted | play\_arrow | play\_arrow | Restart from here | Restart run from here | working |
+
+## Console States
+
+| Current State | Icon | Hover | Hover text | Action | Next State |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| inactive | disabled play\_arrow | disabled play\_arrow | None | None | None |
+| ready | play\_circle | play\_circle | Re-run this step | Run this step only | working |
+| working | spinner | stop | Stop | Stop | interrupted |
+| waiting | spinner | stop | Stop | Stop | interrupted |
+| succeeded | play\_circle | play\_circle | Re-run this step | Run this step only | working |
+| failed | play\_circle | play\_circle | Re-run this step | Run this step only | working |
+| skipped | disabled play\_circle | disabled play\_circle | None | None | None |
+| interrupted | play\_circle | play\_circle | Re-run this step | Run this step only | working |
